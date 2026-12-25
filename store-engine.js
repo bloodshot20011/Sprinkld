@@ -73,8 +73,9 @@ function addToCart(item) {
     existing.qty = nextQty;
     existing.price = price;
     existing.originalPrice = originalPrice;
+    if (Array.isArray(item.bundleItems)) existing.bundleItems = item.bundleItems;
   } else {
-    cart.push({
+    const cartEntry = {
       id: item.id,
       name,
       terroir,
@@ -83,7 +84,11 @@ function addToCart(item) {
       originalPrice,
       qty: addQty,
       image
-    });
+    };
+    if (Array.isArray(item.bundleItems)) {
+      cartEntry.bundleItems = item.bundleItems;
+    }
+    cart.push(cartEntry);
   }
   saveCart();
   showToast(`Added to Cart: ${name}`, 'shopping_cart');
@@ -183,6 +188,44 @@ function updateCartUI() {
       msg.innerHTML = `Add <span class="font-bold text-orange-600">₹${diff.toFixed(0)}</span> more to unlock <strong>Free Shipping</strong>`;
     }
   }
+
+  // Update mobile sticky cart bar
+  updateMobileStickyCart(totalCount, subtotal, diff);
+}
+
+function updateMobileStickyCart(totalCount, subtotal, shipDiff) {
+  let bar = document.getElementById('mobile-sticky-cart');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'mobile-sticky-cart';
+    bar.className = 'is-hidden fixed bottom-3 left-3 right-3 z-40 lg:hidden bg-gray-950 text-white rounded-2xl shadow-2xl border border-orange-500/40 px-4 py-3 flex items-center justify-between gap-3';
+    bar.innerHTML = `
+      <div class="min-w-0">
+        <p id="sticky-cart-summary" class="text-xs font-extrabold text-white truncate">0 items · ₹0</p>
+        <p id="sticky-cart-sub" class="text-[10px] text-orange-300 font-semibold truncate">Free shipping at ₹999</p>
+      </div>
+      <button type="button" onclick="toggleCartDrawer(true)" class="flex-shrink-0 px-4 py-2 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white text-[11px] font-extrabold uppercase tracking-wider rounded-xl shadow-md transition-all">
+        View Cart →
+      </button>
+    `;
+    document.body.appendChild(bar);
+  }
+
+  const sumEl = document.getElementById('sticky-cart-summary');
+  const subEl = document.getElementById('sticky-cart-sub');
+  if (totalCount > 0) {
+    if (sumEl) sumEl.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'} · ₹${Math.round(subtotal).toLocaleString('en-IN')}`;
+    if (subEl) {
+      subEl.textContent = shipDiff <= 0
+        ? '🎉 Free Express Shipping Unlocked!'
+        : `Add ₹${Math.ceil(shipDiff)} more for free shipping`;
+    }
+    bar.classList.remove('is-hidden');
+    document.body.classList.add('has-sticky-cart');
+  } else {
+    bar.classList.add('is-hidden');
+    document.body.classList.remove('has-sticky-cart');
+  }
 }
 
 function toggleCartDrawer(open) {
@@ -274,6 +317,290 @@ function initPressAndHoldDescriptions() {
     card.addEventListener('mousedown', startHold);
     card.addEventListener('mouseup', cancelHold);
     card.addEventListener('mouseleave', cancelHold);
+
+    // Quick-View PDP modal on regular click/tap (skip buttons, links & long-press)
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('a')) return;
+      if (isHolding) {
+        isHolding = false;
+        return;
+      }
+      const id = extractProductIdFromCard(card);
+      openQuickViewModal(id, card);
+    });
+  });
+}
+
+// ==========================================
+// 3.5 QUICK-VIEW PRODUCT MODAL (PDP)
+// ==========================================
+let quickViewState = { product: null, qty: 1, maxStock: 99 };
+
+function ensureQuickViewModal() {
+  let modal = document.getElementById('quick-view-modal');
+  if (modal) return modal;
+
+  modal = document.createElement('div');
+  modal.id = 'quick-view-modal';
+  modal.className = 'fixed inset-0 z-50 pointer-events-none opacity-0 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/65 backdrop-blur-sm';
+  modal.innerHTML = `
+    <div id="quick-view-panel" class="w-full sm:max-w-2xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-orange-200/80 overflow-hidden transform translate-y-6 sm:scale-95 opacity-0 max-h-[92vh] overflow-y-auto pointer-events-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-12">
+        <!-- Image Side -->
+        <div class="sm:col-span-5 bg-[#fbf9f6] p-5 sm:p-6 flex items-center justify-center relative border-b sm:border-b-0 sm:border-r border-gray-100">
+          <span id="qv-badge" class="absolute top-3.5 left-3.5 px-2.5 py-0.5 bg-black text-orange-400 text-[10px] font-extrabold uppercase rounded-full shadow-sm">100g Pouch</span>
+          <img id="qv-image" src="assets/packet_lal_mirch.jpg" alt="Product" class="w-48 h-48 sm:w-full sm:h-64 object-contain" onerror="this.src='assets/sprinkld_logo.jpg'"/>
+        </div>
+
+        <!-- Details Side -->
+        <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p id="qv-terroir" class="text-[10px] font-bold uppercase tracking-widest text-orange-600">Sprinkld Blend</p>
+                <h3 id="qv-title" class="font-display text-xl sm:text-2xl font-bold text-gray-950 leading-tight mt-0.5">Product Name</h3>
+              </div>
+              <button type="button" onclick="closeQuickViewModal()" aria-label="Close quick view" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center flex-shrink-0 transition-colors">
+                <span class="material-symbols-outlined text-lg">close</span>
+              </button>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="text-orange-500 text-xs font-bold">★★★★★</span>
+              <span id="qv-weight" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">100g Pouch</span>
+              <span id="qv-stock-pill" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">In Stock</span>
+            </div>
+
+            <div class="flex items-baseline gap-2.5">
+              <span id="qv-price" class="font-display text-2xl sm:text-3xl font-extrabold text-gray-950">₹0</span>
+              <span id="qv-orig-price" class="text-xs text-gray-400 line-through">₹0</span>
+              <span id="qv-save-pill" class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full uppercase">Save ₹0</span>
+            </div>
+
+            <p id="qv-desc" class="text-xs text-gray-600 leading-relaxed"></p>
+
+            <!-- Purity & Spec Highlights -->
+            <div class="grid grid-cols-2 gap-2 pt-1 text-[10px] font-bold text-gray-700">
+              <div class="px-2.5 py-2 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center gap-1.5">
+                <span class="text-emerald-600">🌱</span> 100% Pure Veg
+              </div>
+              <div class="px-2.5 py-2 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-xs text-orange-600">verified</span> Zero Added Dye
+              </div>
+              <div class="px-2.5 py-2 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-xs text-orange-600">inventory_2</span> Aroma-Lock Pouch
+              </div>
+              <div class="px-2.5 py-2 rounded-xl bg-orange-50/70 border border-orange-100 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-xs text-orange-600">schedule</span> 12-Mo Shelf Life
+              </div>
+            </div>
+          </div>
+
+          <!-- Quantity + Add to Cart -->
+          <div class="flex items-center gap-3 pt-2 border-t border-gray-100">
+            <div class="flex items-center border border-gray-300 rounded-xl bg-gray-50">
+              <button type="button" onclick="adjustQuickViewQty(-1)" class="w-9 h-10 flex items-center justify-center text-base font-bold text-gray-700 hover:bg-gray-200 rounded-l-xl">−</button>
+              <span id="qv-qty-val" class="w-8 text-center text-sm font-bold text-gray-950">1</span>
+              <button type="button" onclick="adjustQuickViewQty(1)" class="w-9 h-10 flex items-center justify-center text-base font-bold text-gray-700 hover:bg-gray-200 rounded-r-xl">+</button>
+            </div>
+            <button id="qv-add-btn" type="button" onclick="addQuickViewToCart()" class="flex-1 py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-lg transition-all">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeQuickViewModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeQuickViewModal();
+  });
+
+  return modal;
+}
+
+function openQuickViewModal(productId, fallbackCard) {
+  const modal = ensureQuickViewModal();
+  const live = productId ? getLiveProductById(productId) : null;
+  const imgSrc = live?.image || fallbackCard?.querySelector('img')?.getAttribute('src') || 'assets/sprinkld_logo.jpg';
+  const name = live?.name || fallbackCard?.getAttribute('data-title') || fallbackCard?.querySelector('h3')?.textContent || 'Sprinkld Spice';
+  const terroir = live?.terroir || fallbackCard?.getAttribute('data-terroir') || 'Single Origin';
+  const weight = live?.weight || fallbackCard?.getAttribute('data-weight') || 'Fresh Pouch';
+  const desc = live?.fullDesc || fallbackCard?.getAttribute('data-full-desc') || 'Pure single-origin spice sealed fresh in an aroma-lock pouch.';
+  const price = Number(live?.price || 0);
+  const orig = Number(live?.originalPrice || price);
+  const stock = live ? Number(live.stock || 0) : 50;
+  const isOut = live ? (live.status === 'out_of_stock' || stock <= 0) : false;
+  const badge = live?.badge || fallbackCard?.querySelector('span')?.textContent || weight;
+
+  quickViewState = {
+    product: { id: productId || ('item-' + Date.now()), name, terroir, weight, price, originalPrice: orig, image: imgSrc },
+    qty: 1,
+    maxStock: isOut ? 0 : Math.max(1, stock)
+  };
+
+  document.getElementById('qv-image').src = imgSrc;
+  document.getElementById('qv-badge').textContent = badge;
+  document.getElementById('qv-terroir').textContent = terroir;
+  document.getElementById('qv-title').textContent = name;
+  document.getElementById('qv-weight').textContent = weight;
+  document.getElementById('qv-desc').textContent = desc;
+  document.getElementById('qv-price').textContent = `₹${price.toLocaleString('en-IN')}`;
+
+  const origEl = document.getElementById('qv-orig-price');
+  const saveEl = document.getElementById('qv-save-pill');
+  if (orig > price) {
+    origEl.textContent = `₹${orig.toLocaleString('en-IN')}`;
+    origEl.classList.remove('hidden');
+    saveEl.textContent = `Save ₹${(orig - price).toLocaleString('en-IN')}`;
+    saveEl.classList.remove('hidden');
+  } else {
+    origEl.classList.add('hidden');
+    saveEl.classList.add('hidden');
+  }
+
+  const stockEl = document.getElementById('qv-stock-pill');
+  if (isOut) {
+    stockEl.textContent = 'Sold Out';
+    stockEl.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200';
+  } else if (stock <= 15) {
+    stockEl.textContent = `Only ${stock} left`;
+    stockEl.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+  } else {
+    stockEl.textContent = 'In Stock';
+    stockEl.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+  }
+
+  document.getElementById('qv-qty-val').textContent = '1';
+  const addBtn = document.getElementById('qv-add-btn');
+  if (isOut) {
+    addBtn.disabled = true;
+    addBtn.textContent = 'Currently Sold Out';
+    addBtn.className = 'flex-1 py-3 px-4 bg-gray-200 text-gray-500 rounded-xl text-xs font-extrabold uppercase tracking-wider cursor-not-allowed';
+  } else {
+    addBtn.disabled = false;
+    addBtn.textContent = `Add to Cart · ₹${price.toLocaleString('en-IN')}`;
+    addBtn.className = 'flex-1 py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-lg transition-all';
+  }
+
+  modal.classList.remove('pointer-events-none', 'opacity-0');
+  modal.classList.add('opacity-100', 'is-open');
+}
+
+function adjustQuickViewQty(delta) {
+  if (!quickViewState.product || quickViewState.maxStock <= 0) return;
+  const next = Math.max(1, Math.min(quickViewState.maxStock, quickViewState.qty + delta));
+  quickViewState.qty = next;
+  document.getElementById('qv-qty-val').textContent = String(next);
+  const addBtn = document.getElementById('qv-add-btn');
+  if (addBtn && !addBtn.disabled) {
+    const total = quickViewState.product.price * next;
+    addBtn.textContent = `Add to Cart · ₹${total.toLocaleString('en-IN')}`;
+  }
+}
+
+function addQuickViewToCart() {
+  if (!quickViewState.product || quickViewState.maxStock <= 0) return;
+  const item = { ...quickViewState.product, qty: quickViewState.qty };
+  closeQuickViewModal();
+  addToCart(item);
+}
+
+function closeQuickViewModal() {
+  const modal = document.getElementById('quick-view-modal');
+  if (!modal) return;
+  modal.classList.remove('is-open', 'opacity-100');
+  modal.classList.add('opacity-0', 'pointer-events-none');
+}
+
+// ==========================================
+// 3.6 COMBO / STARTER PACK BUILDER
+// ==========================================
+function renderStarterBundles() {
+  const container = document.getElementById('starter-bundles-grid');
+  if (!container || typeof SPRINKLD_BUNDLES === 'undefined' || typeof sprinkldBuildBundleData !== 'function') return;
+
+  const products = sprinkldGetProducts();
+  container.innerHTML = SPRINKLD_BUNDLES.map(raw => {
+    const b = sprinkldBuildBundleData(raw, products);
+    const isFeatured = Boolean(b.featured);
+    const cardCls = isFeatured
+      ? 'bundle-card relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white border border-orange-500/50 shadow-xl flex flex-col justify-between gap-4'
+      : 'bundle-card relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-white text-gray-900 border border-gray-200/90 shadow-sm hover:border-orange-300 flex flex-col justify-between gap-4';
+    const badgeCls = isFeatured
+      ? 'bg-orange-500 text-gray-950'
+      : 'bg-orange-100 text-orange-800 border border-orange-200';
+    const mutedCls = isFeatured ? 'text-gray-300' : 'text-gray-500';
+    const priceCls = isFeatured ? 'text-orange-400' : 'text-gray-950';
+    const btnCls = !b.isAvailable
+      ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
+      : (isFeatured ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-lg shadow-orange-500/30' : 'bg-black hover:bg-orange-600 text-white shadow-md');
+
+    const includedPills = b.included.slice(0, 8).map(p => {
+      const shortName = p.name.replace(/\s*\((100g|200g)\)\s*$/i, '');
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isFeatured ? 'bg-white/10 text-gray-200 border border-white/10' : 'bg-[#fbf9f6] text-gray-700 border border-gray-200'}">${shortName}</span>`;
+    }).join('');
+
+    return `
+      <div class="${cardCls}">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${badgeCls}">${b.badge}</span>
+            <span class="text-[10px] font-bold ${isFeatured ? 'text-emerald-400' : 'text-emerald-700'}">Save ₹${b.savings}</span>
+          </div>
+
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold leading-snug">${b.name}</h3>
+            <p class="text-xs ${mutedCls} mt-1">${b.subtitle}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${includedPills}
+          </div>
+        </div>
+
+        <div class="pt-4 border-t ${isFeatured ? 'border-white/10' : 'border-gray-100'} space-y-3">
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="flex items-baseline gap-2">
+              <span class="font-display text-2xl sm:text-3xl font-extrabold ${priceCls}">₹${b.bundlePrice.toLocaleString('en-IN')}</span>
+              <span class="text-xs line-through ${isFeatured ? 'text-gray-500' : 'text-gray-400'}">₹${b.regularTotal.toLocaleString('en-IN')}</span>
+            </div>
+            <span class="text-[10px] font-semibold ${mutedCls}">${b.weight}</span>
+          </div>
+
+          <button type="button" ${!b.isAvailable ? 'disabled' : ''} onclick="addBundleToCart('${b.id}')" class="w-full py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all ${btnCls}">
+            ${b.isAvailable ? '+ Add Bundle to Cart' : 'Currently Out of Stock'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function addBundleToCart(bundleId) {
+  if (typeof SPRINKLD_BUNDLES === 'undefined') return;
+  const raw = SPRINKLD_BUNDLES.find(b => b.id === bundleId);
+  if (!raw) return;
+  const b = sprinkldBuildBundleData(raw, sprinkldGetProducts());
+  if (!b.isAvailable) {
+    showToast('One or more items in this bundle are out of stock', 'error');
+    return;
+  }
+  addToCart({
+    id: b.id,
+    name: b.name,
+    terroir: b.terroir,
+    weight: b.weight,
+    price: b.bundlePrice,
+    originalPrice: b.regularTotal,
+    qty: 1,
+    image: b.image,
+    bundleItems: b.productIds
   });
 }
 
@@ -644,6 +971,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
 
   syncStorefrontProducts();
+  renderStarterBundles();
   initCart();
   initPressAndHoldDescriptions();
   initStoreSearch();
@@ -652,6 +980,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('storage', (e) => {
     if (e.key === 'sprinkld_admin_products') {
       syncStorefrontProducts();
+      renderStarterBundles();
       const shopInput = document.getElementById('shop-search-input');
       if (shopInput && shopInput.value) {
         shopInput.dispatchEvent(new Event('input'));

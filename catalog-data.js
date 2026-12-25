@@ -183,6 +183,69 @@ const SPRINKLD_DEFAULT_COUPONS = [
   }
 ];
 
+const SPRINKLD_BUNDLES = [
+  {
+    id: 'bundle-100g-blends',
+    name: 'Signature Blends Pack (4 × 100g)',
+    subtitle: 'Chaat Masala, Chana Masala, Garam Masala & Zeeravan',
+    badge: 'SAVE 10%',
+    discountPercent: 10,
+    featured: false,
+    productIds: ['chaat-masala-100g', 'chana-masala-100g', 'garam-masala-100g', 'zeeravan-100g'],
+    weight: '4 × 100g Pouches (400g total)',
+    terroir: 'Curated Blend Pack',
+    image: 'assets/packet_garam_masala.jpg'
+  },
+  {
+    id: 'bundle-200g-essentials',
+    name: 'Kitchen Essentials Pack (4 × 200g)',
+    subtitle: 'Mirchi, Dhaniya, Haldi & K. Mirchi everyday staples',
+    badge: 'SAVE 10%',
+    discountPercent: 10,
+    featured: false,
+    productIds: ['mirchi-200g', 'dhaniya-200g', 'haldi-200g', 'k-mirchi-200g'],
+    weight: '4 × 200g Pouches (800g total)',
+    terroir: 'Curated Essentials Pack',
+    image: 'assets/packet_haldi.jpg'
+  },
+  {
+    id: 'bundle-complete-8',
+    name: 'Complete Sprinkld Starter Pack (All 8)',
+    subtitle: 'All 4 × 100g blends + all 4 × 200g stone-milled basics',
+    badge: 'BEST VALUE · 15% OFF',
+    discountPercent: 15,
+    featured: true,
+    productIds: [
+      'chaat-masala-100g', 'chana-masala-100g', 'garam-masala-100g', 'zeeravan-100g',
+      'mirchi-200g', 'dhaniya-200g', 'haldi-200g', 'k-mirchi-200g'
+    ],
+    weight: '8 Pouches (1.2kg total)',
+    terroir: 'Complete Launch Box',
+    image: 'assets/packet_lal_mirch.jpg'
+  }
+];
+
+function sprinkldBuildBundleData(bundle, productsList) {
+  const products = Array.isArray(productsList) ? productsList : sprinkldGetProducts();
+  const included = bundle.productIds
+    .map(id => products.find(p => p.id === id))
+    .filter(Boolean);
+  const regularTotal = included.reduce((sum, p) => sum + Number(p.price || 0), 0);
+  const bundlePrice = Math.round(regularTotal * (1 - (Number(bundle.discountPercent || 0) / 100)));
+  const savings = Math.max(0, regularTotal - bundlePrice);
+  const isAvailable = included.length > 0 && included.every(p => p.status !== 'out_of_stock' && Number(p.stock) > 0);
+  const minStock = included.length > 0 ? Math.min(...included.map(p => Number(p.stock || 0))) : 0;
+  return {
+    ...bundle,
+    included,
+    regularTotal,
+    bundlePrice,
+    savings,
+    isAvailable,
+    minStock
+  };
+}
+
 function sprinkldReadJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);

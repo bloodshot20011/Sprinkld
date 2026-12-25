@@ -269,8 +269,8 @@ function initAdminEngine() {
   // Load / Seed Orders (Merge with live orders from checkout.html)
   syncOrdersData();
 
-  // Load Inquiries
-  adminState.inquiries = SEED_INQUIRIES;
+  // Load Inquiries (merge live faq.html submissions with seed inquiries)
+  syncInquiriesData();
 
   // Render Auth UI
   toggleAuthUI();
@@ -278,6 +278,24 @@ function initAdminEngine() {
   if (adminState.isLoggedIn) {
     renderAllAdminViews();
   }
+}
+
+function syncInquiriesData() {
+  let merged = [...SEED_INQUIRIES];
+  try {
+    const raw = localStorage.getItem('sprinkld_inquiries');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(inq => {
+          if (inq && inq.id && !merged.some(x => x.id === inq.id)) {
+            merged.unshift(inq);
+          }
+        });
+      }
+    }
+  } catch (e) {}
+  adminState.inquiries = merged;
 }
 
 function syncOrdersData() {
@@ -405,6 +423,7 @@ function renderAllAdminViews() {
   if (typeof sprinkldGetProducts === 'function') adminState.products = sprinkldGetProducts();
   if (typeof sprinkldGetCoupons === 'function') adminState.coupons = sprinkldGetCoupons();
   syncOrdersData();
+  syncInquiriesData();
   renderDashboardKPIs();
   renderDashboardCharts();
   renderOrdersTable(adminState.orderFilter || 'all');
@@ -990,7 +1009,7 @@ function closeMobileAdminNav() {
 document.addEventListener('DOMContentLoaded', initAdminEngine);
 window.addEventListener('storage', (e) => {
   if (!adminState.isLoggedIn) return;
-  if (['sprinkld_order_history', 'sprinkld_admin_products', 'sprinkld_admin_coupons'].includes(e.key)) {
+  if (['sprinkld_order_history', 'sprinkld_admin_products', 'sprinkld_admin_coupons', 'sprinkld_inquiries'].includes(e.key)) {
     renderAllAdminViews();
   }
 });

@@ -303,7 +303,12 @@
               <span class="material-symbols-outlined text-lg">verified_user</span>
               <span id="btn-place-order-text">Pay & Confirm Order (₹0)</span>
             </button>
-            <p class="text-center text-[10px] text-gray-400 mt-2 font-medium">By placing order, you agree to Sprinkld Terroir Freshness Guarantee & Terms.</p>
+            <p class="text-center text-[10px] text-gray-400 mt-2 font-medium">
+              By placing order, you agree to our
+              <a href="policies.html#shipping" class="underline hover:text-orange-600">Shipping</a>,
+              <a href="policies.html#refunds" class="underline hover:text-orange-600">Refund</a> &amp;
+              <a href="policies.html#privacy" class="underline hover:text-orange-600">Privacy</a> policies.
+            </p>
           </div>
         </div>
 
@@ -454,10 +459,10 @@
             <span>Print Tax Invoice</span>
           </button>
           
-          <button onclick="alert('WhatsApp Notifications Enabled! You will receive live BlueDart tracking alerts on your mobile number.')" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2 shadow-sm">
+          <a id="btn-send-order-wa" href="https://wa.me/919183892226" target="_blank" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2 shadow-sm">
             <span class="material-symbols-outlined text-base">chat</span>
-            <span>Get WhatsApp Updates</span>
-          </button>
+            <span>Send Order on WhatsApp</span>
+          </a>
 
           <a href="shop.html" class="w-full sm:w-auto px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-2 shadow-md">
             <span>Continue Shopping</span>
@@ -480,10 +485,13 @@
         <img src="assets/sprinkld_logo.jpg" alt="Sprinkld" class="w-6 h-6 rounded-md object-contain border border-gray-200"/>
         <span>© 2026 Sprinkld Artisanal Spices. All rights reserved.</span>
       </div>
-      <div class="flex items-center gap-4 text-[11px] font-semibold">
-        <span class="text-emerald-700">🌱 100% Satvic Pure Vegetarian</span>
+      <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 text-[11px] font-semibold">
+        <a href="policies.html#shipping" class="hover:text-orange-600">Shipping</a>
+        <a href="policies.html#refunds" class="hover:text-orange-600">Refunds</a>
+        <a href="policies.html#privacy" class="hover:text-orange-600">Privacy</a>
+        <a href="faq.html" class="hover:text-orange-600">FAQ</a>
         <span>•</span>
-        <span>Helpline: +91 9685140374</span>
+        <span>Helpline: +91 9183892226</span>
         <span>•</span>
         <a href="admin.html" class="text-gray-400 hover:text-orange-600 font-bold inline-flex items-center gap-1 transition-colors">
           <span class="material-symbols-outlined text-xs">admin_panel_settings</span>
@@ -528,9 +536,16 @@
         return;
       }
 
-      // Sync live prices from admin catalog for items in cart
+      // Sync live prices from admin catalog for items & bundles in cart
       const liveProducts = sprinkldGetProducts();
       checkoutCart = checkoutCart.map(item => {
+        if (Array.isArray(item.bundleItems) && typeof SPRINKLD_BUNDLES !== 'undefined') {
+          const bDef = SPRINKLD_BUNDLES.find(b => b.id === item.id);
+          if (bDef) {
+            const rebuilt = sprinkldBuildBundleData(bDef, liveProducts);
+            return { ...item, name: rebuilt.name, price: rebuilt.bundlePrice, originalPrice: rebuilt.regularTotal, weight: rebuilt.weight };
+          }
+        }
         const live = liveProducts.find(p => p.id === item.id);
         return live ? { ...item, name: live.name, price: Number(live.price), terroir: live.terroir || item.terroir, weight: live.weight || item.weight } : item;
       });
@@ -687,6 +702,39 @@
       applyCoupon();
     }
 
+    // Payment Gateway Config — switch mode to 'razorpay' & set your live Key ID in Phase 3
+    window.SPRINKLD_PAYMENT_CONFIG = {
+      mode: 'mock', // 'mock' | 'razorpay'
+      razorpayKeyId: '', // e.g. 'rzp_live_XXXXXXXXXXXX'
+      businessName: 'Sprinkld',
+      whatsappNumber: '919183892226',
+      currency: 'INR'
+    };
+
+    function buildWhatsAppOrderUrl(order) {
+      const itemLines = order.items
+        .map(item => `• ${item.name} × ${item.qty} = ₹${(Number(item.price) * Number(item.qty)).toFixed(0)}`)
+        .join('\n');
+      const couponLine = order.appliedCoupon
+        ? `Coupon: ${order.appliedCoupon} (-₹${Number(order.discountAmount || 0).toFixed(0)})\n`
+        : '';
+      const msg = [
+        `Namaste Sprinkld! New Order Confirmed:`,
+        `Order ID: #${order.orderId}`,
+        `Name: ${order.customerName}`,
+        `Phone: ${order.phone}`,
+        `Address: ${order.address}, ${order.city}`,
+        ``,
+        `Items:`,
+        itemLines,
+        ``,
+        couponLine + `Shipping: ${Number(order.shippingCost) === 0 ? 'FREE' : '₹' + Number(order.shippingCost).toFixed(0)}`,
+        `Total: ₹${Number(order.total).toFixed(2)}`,
+        `Payment: ${order.paymentMethod}`
+      ].join('\n');
+      return `https://wa.me/${window.SPRINKLD_PAYMENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
     function processOrderPlacement() {
       const errEl = document.getElementById('checkout-form-error');
       const showError = (msg) => {
@@ -721,6 +769,56 @@
       const { subtotal, discountAmount, shippingCost, grandTotal } = calculateTotals();
       const paymentLabel = PAYMENT_LABELS[selectedPayment] || selectedPayment.toUpperCase();
 
+      const orderPayload = {
+        orderId,
+        customerName: name,
+        phone,
+        email,
+        address: `${address}, PIN ${pin}`,
+        city: `${city}, ${state}`,
+        date: new Date().toISOString(),
+        status: 'Received',
+        trackingNumber,
+        courier: 'BlueDart Express',
+        paymentMethod: paymentLabel,
+        payment: selectedPayment,
+        subtotal,
+        discountAmount,
+        appliedCoupon: appliedCouponCode || null,
+        shippingCost,
+        items: checkoutCart,
+        total: Number(grandTotal.toFixed(2)),
+        saveInfo,
+        rawAddress: { name, phone, email, address, city, state, pin }
+      };
+
+      // Razorpay-ready hook: activates automatically when mode === 'razorpay' and Razorpay Checkout JS is loaded
+      const cfg = window.SPRINKLD_PAYMENT_CONFIG;
+      if (cfg.mode === 'razorpay' && cfg.razorpayKeyId && selectedPayment !== 'cod' && typeof window.Razorpay === 'function') {
+        const rzp = new window.Razorpay({
+          key: cfg.razorpayKeyId,
+          amount: Math.round(grandTotal * 100), // paise
+          currency: cfg.currency,
+          name: cfg.businessName,
+          description: `Order #${orderId}`,
+          prefill: { name, email, contact: phone },
+          theme: { color: '#f97316' },
+          handler: (response) => {
+            orderPayload.paymentReference = response.razorpay_payment_id || null;
+            orderPayload.paymentMethod = `${paymentLabel} (Razorpay Paid)`;
+            finalizeConfirmedOrder(orderPayload);
+          }
+        });
+        rzp.open();
+        return;
+      }
+
+      finalizeConfirmedOrder(orderPayload);
+    }
+
+    function finalizeConfirmedOrder(orderPayload) {
+      const { orderId, customerName, trackingNumber, total, saveInfo, rawAddress } = orderPayload;
+
       // Trigger Confetti Celebration
       try {
         confetti({
@@ -732,14 +830,19 @@
       } catch (e) {}
 
       // Populate Success Screen
-      document.getElementById('success-cust-name').textContent = name;
+      document.getElementById('success-cust-name').textContent = customerName;
       document.getElementById('success-order-id').textContent = `#${orderId}`;
-      document.getElementById('success-total-paid').textContent = `₹${grandTotal.toFixed(2)}`;
+      document.getElementById('success-total-paid').textContent = `₹${Number(total).toFixed(2)}`;
       document.getElementById('success-timestamp').textContent = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
       const trackerBadge = document.querySelector('#order-success-screen span.bg-orange-100.rounded-full:last-of-type');
       if (trackerBadge && trackerBadge.textContent.includes('BlueDart')) {
         trackerBadge.textContent = `BlueDart Express: #${trackingNumber}`;
+      }
+
+      const waLink = document.getElementById('btn-send-order-wa');
+      if (waLink) {
+        waLink.href = buildWhatsAppOrderUrl(orderPayload);
       }
 
       const successItems = document.getElementById('success-items-list');
@@ -763,43 +866,40 @@
 
       // Persist complete order, decrement inventory, increment coupon usage, save customer info
       try {
-        if (saveInfo) {
-          localStorage.setItem(SPRINKLD_KEYS.customerInfo, JSON.stringify({ name, phone, email, address, city, state, pin }));
+        if (saveInfo && rawAddress) {
+          localStorage.setItem(SPRINKLD_KEYS.customerInfo, JSON.stringify(rawAddress));
         } else {
           localStorage.removeItem(SPRINKLD_KEYS.customerInfo);
         }
 
+        const storedOrder = { ...orderPayload };
+        delete storedOrder.saveInfo;
+        delete storedOrder.rawAddress;
+
         const history = sprinkldReadJson(SPRINKLD_KEYS.orders, []);
-        history.unshift({
-          orderId,
-          customerName: name,
-          phone,
-          email,
-          address: `${address}, PIN ${pin}`,
-          city: `${city}, ${state}`,
-          date: new Date().toISOString(),
-          status: 'Received',
-          trackingNumber,
-          courier: 'BlueDart Express',
-          paymentMethod: paymentLabel,
-          payment: selectedPayment,
-          subtotal,
-          discountAmount,
-          appliedCoupon: appliedCouponCode || null,
-          shippingCost,
-          items: checkoutCart,
-          total: Number(grandTotal.toFixed(2))
-        });
+        history.unshift(storedOrder);
         localStorage.setItem(SPRINKLD_KEYS.orders, JSON.stringify(history));
 
-        // Update live product stock & salesCount
+        // Update live product stock & salesCount (supports both individual pouches and bundles)
         const products = sprinkldGetProducts();
         checkoutCart.forEach(cartItem => {
-          const prod = products.find(p => p.id === cartItem.id);
-          if (prod) {
-            prod.stock = Math.max(0, Number(prod.stock || 0) - Number(cartItem.qty || 1));
-            prod.salesCount = Number(prod.salesCount || 0) + Number(cartItem.qty || 1);
-            if (prod.stock === 0) prod.status = 'out_of_stock';
+          const qty = Number(cartItem.qty || 1);
+          if (Array.isArray(cartItem.bundleItems) && cartItem.bundleItems.length > 0) {
+            cartItem.bundleItems.forEach(pid => {
+              const prod = products.find(p => p.id === pid);
+              if (prod) {
+                prod.stock = Math.max(0, Number(prod.stock || 0) - qty);
+                prod.salesCount = Number(prod.salesCount || 0) + qty;
+                if (prod.stock === 0) prod.status = 'out_of_stock';
+              }
+            });
+          } else {
+            const prod = products.find(p => p.id === cartItem.id);
+            if (prod) {
+              prod.stock = Math.max(0, Number(prod.stock || 0) - qty);
+              prod.salesCount = Number(prod.salesCount || 0) + qty;
+              if (prod.stock === 0) prod.status = 'out_of_stock';
+            }
           }
         });
         sprinkldSaveProducts(products);

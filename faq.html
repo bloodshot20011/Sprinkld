@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact &amp; FAQ | Sprinkld Artisanal Spices</title>
+  <meta name="description" content="Get answers about Sprinkld 100g and 200g spice pouches, shipping, shelf life, purity, or contact our team on +91 9183892226."/>
+  <link rel="icon" type="image/jpeg" href="assets/sprinkld_logo.jpg"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { orange: '#f97316', gold: '#d97706' } },
+          fontFamily: { display: ['Playfair Display', 'serif'], sans: ['Plus Jakarta Sans', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="theme-styles.css"/>
+  <script src="catalog-data.js" defer></script>
+  <script src="store-engine.js" defer></script>
+</head>
+<body class="bg-[#fbf9f6] text-gray-900 font-sans antialiased">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-black text-white text-[11px] sm:text-xs py-2 px-3 sm:px-6 flex items-center justify-between border-b border-orange-500/20">
+    <div class="flex items-center gap-2 font-medium truncate">
+      <span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse flex-shrink-0"></span>
+      <span class="truncate">Complimentary Express Shipping on orders above ₹999</span>
+    </div>
+    <div class="hidden sm:flex items-center gap-4 text-[11px] font-semibold">
+      <a href="tel:+919183892226" class="flex items-center gap-1.5 hover:text-orange-400 text-white">
+        <span class="material-symbols-outlined text-[14px]">call</span> +91 9183892226
+      </a>
+      <a href="policies.html#shipping" class="px-2.5 py-1 bg-white/10 text-white hover:bg-orange-500 rounded-full font-bold uppercase tracking-wider text-[10px] transition-colors">
+        Shipping Policy
+      </a>
+    </div>
+  </div>
+
+  <!-- GLASSMORPHISM NAVBAR -->
+  <header class="glass-nav sticky top-0 z-40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-6">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group flex-shrink-0">
+        <img src="assets/sprinkld_logo.jpg" alt="Sprinkld Logo" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl object-contain border border-orange-200/90 shadow-sm bg-white p-0.5 group-hover:scale-105 transition-transform"/>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1 sm:gap-2">
+            <span class="font-display text-lg sm:text-2xl font-bold tracking-tight text-gray-950 leading-none">Sprinkld</span>
+            <span class="px-1.5 py-0.5 bg-orange-100 text-orange-950 text-[7px] sm:text-[9px] font-extrabold rounded-full uppercase tracking-wider border border-orange-200">100% Veg</span>
+          </div>
+          <span class="text-[8px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-gray-500 font-semibold mt-0.5">Artisanal Terroir Spices</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-wider text-gray-800">
+        <a href="index.html" class="hover:text-orange-600 transition-colors pb-1">Home</a>
+        <a href="shop.html#pouches-100g" class="hover:text-orange-600 transition-colors pb-1">100g Pouches</a>
+        <a href="shop.html#pouches-200g" class="hover:text-orange-600 transition-colors pb-1">200g Pouches</a>
+        <a href="shop.html" class="hover:text-orange-600 transition-colors pb-1">All Spices</a>
+        <a href="story.html" class="hover:text-orange-600 transition-colors pb-1">Provenance</a>
+        <a href="faq.html" class="text-orange-600 border-b-2 border-orange-500 pb-1">Contact &amp; FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+        <button onclick="toggleCartDrawer(true)" class="bg-black hover:bg-gray-900 text-white px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-full flex items-center gap-1.5 sm:gap-2 shadow-md border border-white/10 transition-all font-semibold">
+          <span class="material-symbols-outlined text-base sm:text-lg text-orange-400">shopping_cart</span>
+          <span class="cart-header-btn-text text-[10px] sm:text-xs tracking-wider font-bold">₹0 (0)</span>
+        </button>
+        <button id="mobile-menu-trigger" class="lg:hidden p-1.5 sm:p-2 rounded-xl bg-gray-100 text-gray-800 hover:bg-orange-50 flex items-center justify-center" aria-label="Open Navigation Menu">
+          <span class="material-symbols-outlined text-xl sm:text-2xl">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE-OVER CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div id="cart-drawer-panel" class="absolute top-0 right-0 w-full sm:w-[420px] h-full bg-white shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-in-out border-l border-gray-200">
+      <div class="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between bg-gray-50">
+        <div class="flex items-center gap-2">
+          <img src="assets/sprinkld_logo.jpg" alt="Sprinkld" class="w-8 h-8 rounded-lg object-contain border border-orange-200 bg-white p-0.5"/>
+          <h3 class="font-bold text-base text-gray-900">Your Spices Cart</h3>
+        </div>
+        <button onclick="toggleCartDrawer(false)" class="text-gray-400 hover:text-gray-700 p-1">
+          <span class="material-symbols-outlined text-2xl">close</span>
+        </button>
+      </div>
+      <div class="px-4 sm:px-5 py-3 bg-orange-50/70 border-b border-orange-100">
+        <p id="shipping-progress-msg" class="text-xs text-gray-800 mb-1.5 font-medium"></p>
+        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div id="shipping-progress-bar" class="h-full bg-orange-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="cart-drawer-items" class="p-4 sm:p-5 flex-1 overflow-y-auto space-y-3"></div>
+      <div class="p-4 sm:p-5 bg-gray-50 border-t border-gray-100 space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-xs uppercase font-bold text-gray-500 tracking-wider">Subtotal</span>
+          <span class="cart-subtotal-val font-display text-2xl text-gray-900 font-bold">₹0.00</span>
+        </div>
+        <a href="checkout.html" class="w-full block text-center bg-black hover:bg-orange-600 text-white py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest transition-all shadow-lg">
+          Proceed to Checkout →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div id="mobile-nav-drawer" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="mobile-nav-close" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div id="mobile-nav-panel" class="absolute top-0 left-0 w-72 h-full bg-white shadow-2xl p-6 flex flex-col justify-between transform -translate-x-full transition-transform duration-300 ease-in-out">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+          <div class="flex items-center gap-2">
+            <img src="assets/sprinkld_logo.jpg" alt="Sprinkld Logo" class="w-8 h-8 rounded-lg object-contain border border-orange-200 bg-white p-0.5"/>
+            <span class="font-display font-bold text-lg text-gray-950">Sprinkld</span>
+          </div>
+          <button onclick="document.getElementById('mobile-nav-close').click()" class="text-gray-400 hover:text-gray-800">
+            <span class="material-symbols-outlined text-2xl">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col space-y-3 text-sm font-bold uppercase tracking-wider text-gray-800">
+          <a href="index.html" class="hover:text-orange-600 py-1.5 border-b border-gray-50">Home</a>
+          <a href="shop.html#pouches-100g" class="hover:text-orange-600 py-1.5 border-b border-gray-50">100g Pouches</a>
+          <a href="shop.html#pouches-200g" class="hover:text-orange-600 py-1.5 border-b border-gray-50">200g Pouches</a>
+          <a href="shop.html" class="hover:text-orange-600 py-1.5 border-b border-gray-50">All Spices</a>
+          <a href="story.html" class="hover:text-orange-600 py-1.5 border-b border-gray-50">Provenance</a>
+          <a href="faq.html" class="text-orange-600 py-1.5 border-b border-orange-100">Contact &amp; FAQ</a>
+          <a href="policies.html" class="hover:text-orange-600 py-1.5">Policies</a>
+        </div>
+      </div>
+      <p class="text-[11px] text-gray-500">Tel: +91 9183892226</p>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="bg-gradient-to-r from-gray-950 via-gray-900 to-black text-white py-10 sm:py-14 px-4 sm:px-8 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 bg-orange-500 text-gray-950 text-[10px] font-extrabold uppercase tracking-widest rounded-full mb-3">Customer Concierge</span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-white">Contact &amp; FAQ</h1>
+        <p class="text-xs sm:text-sm text-gray-300 mt-2 max-w-xl">Everything you need to know about our 100g &amp; 200g aroma-lock spice pouches, shipping, shelf life, and wholesale orders.</p>
+      </div>
+      <a href="https://wa.me/919183892226?text=Hi%20Sprinkld%20team,%20I%20have%20a%20question%20about%20your%20spices." target="_blank" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-lg self-start sm:self-auto">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span>Chat on WhatsApp</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+    <!-- LEFT: FAQ ACCORDION (7 Cols) -->
+    <div class="lg:col-span-7 space-y-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Quick Answers</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-gray-950 mt-0.5">Frequently Asked Questions</h2>
+      </div>
+
+      <div id="faq-accordion" class="space-y-3">
+        <!-- Item 1 -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm text-gray-900 hover:text-orange-600 transition-colors">
+            <span>What products are in the Sprinkld launch range?</span>
+            <span class="material-symbols-outlined text-orange-500 transition-transform">expand_more</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+            We are launching with <strong>4 × 100g Blends</strong> (Chaat Masala, Chana Masala, Garam Masala, Zeeravan) and <strong>4 × 200g Stone-Milled Basics</strong> (Mirchi, Dhaniya, Haldi, K. Mirchi). You can also save up to 15% with our Combo &amp; Starter Packs.
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm text-gray-900 hover:text-orange-600 transition-colors">
+            <span>Are your spices 100% pure with no artificial colours or fillers?</span>
+            <span class="material-symbols-outlined text-orange-500 transition-transform">expand_more</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+            Yes. All Sprinkld spices are <strong>100% pure vegetarian</strong>, free from artificial dyes, starch, or anti-caking fillers. They are milled in small batches and sealed in aroma-lock pouches to retain natural oils and colour.
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm text-gray-900 hover:text-orange-600 transition-colors">
+            <span>What is the shelf life and how should I store the pouches?</span>
+            <span class="material-symbols-outlined text-orange-500 transition-transform">expand_more</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+            Unopened pouches stay fresh for <strong>12 months</strong> from the date of packing. After opening, reseal the zipper tightly and store in a cool, dry place away from direct sunlight and stove steam. Always use a dry spoon.
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm text-gray-900 hover:text-orange-600 transition-colors">
+            <span>How long does delivery take &amp; is shipping free?</span>
+            <span class="material-symbols-outlined text-orange-500 transition-transform">expand_more</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+            Orders are dispatched within <strong>1–2 business days</strong> and typically arrive in <strong>3–5 business days</strong> across India. Shipping is <strong>FREE on orders of ₹999 or above</strong> (₹99 flat below ₹999). See full details on our <a href="policies.html#shipping" class="text-orange-600 font-bold underline">Shipping Policy</a>.
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm text-gray-900 hover:text-orange-600 transition-colors">
+            <span>What payment methods do you support?</span>
+            <span class="material-symbols-outlined text-orange-500 transition-transform">expand_more</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+            You can order using UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, Net Banking, or Cash on Delivery (COD) depending on your delivery pincode. You can also apply promo codes like <strong>SPRINKLD10</strong> and <strong>FIRSTSPICE</strong> at checkout.
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm text-gray-900 hover:text-orange-600 transition-colors">
+            <span>Can I return or replace a damaged order?</span>
+            <span class="material-symbols-outlined text-orange-500 transition-transform">expand_more</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+            Absolutely. If a pouch arrives damaged, leaked, or incorrect, share a photo/video on WhatsApp at <strong>+91 9183892226</strong> within <strong>48 hours of delivery</strong> for a quick replacement or refund. Full terms are in our <a href="policies.html#refunds" class="text-orange-600 font-bold underline">Refund &amp; Return Policy</a>.
+          </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="faq-item bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 flex items-center justify-between gap-3 text-left font-bold text-sm text-gray-900 hover:text-orange-600 transition-colors">
+            <span>Do you accept bulk, gifting, or restaurant orders?</span>
+            <span class="material-symbols-outlined text-orange-500 transition-transform">expand_more</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+            Yes! Send us a message using the inquiry form on this page or reach us on WhatsApp at <strong>+91 9183892226</strong> with your required quantities and city for custom bulk pricing.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CONTACT CARD & INQUIRY FORM (5 Cols) -->
+    <div class="lg:col-span-5 space-y-6">
+
+      <!-- Direct Contact Info -->
+      <div class="bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white rounded-3xl p-6 sm:p-7 border border-orange-500/30 shadow-xl space-y-4">
+        <h3 class="font-display text-xl font-bold text-white">Direct Support</h3>
+        <p class="text-xs text-gray-300 leading-relaxed">Need help with an order, custom combo, or wholesale quote? Reach our team directly.</p>
+        <div class="space-y-3 text-xs pt-1">
+          <a href="tel:+919183892226" class="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+            <span class="material-symbols-outlined text-orange-400">call</span>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Call Us</p>
+              <p class="font-bold text-white">+91 9183892226</p>
+            </div>
+          </a>
+          <a href="https://wa.me/919183892226" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 transition-colors">
+            <i class="fa-brands fa-whatsapp text-xl text-emerald-400 w-6 text-center"></i>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">WhatsApp Fast Reply</p>
+              <p class="font-bold text-white">+91 9183892226</p>
+            </div>
+          </a>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <span class="material-symbols-outlined text-orange-400">mail</span>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Email</p>
+              <p class="font-bold text-white">concierge@sprinkld.com</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <span class="material-symbols-outlined text-orange-400">schedule</span>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Support Hours</p>
+              <p class="font-bold text-white">Mon–Sat · 9:00 AM – 8:00 PM IST</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Send an Inquiry Form (Syncs to Admin Panel) -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-sm space-y-4">
+        <div>
+          <h3 class="font-display text-xl font-bold text-gray-950">Send a Message</h3>
+          <p class="text-xs text-gray-500 mt-0.5">We usually reply within a few hours.</p>
+        </div>
+
+        <form id="contact-inquiry-form" class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Your Name *</label>
+            <input id="inq-name" type="text" required placeholder="e.g. Rohan Mehta" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 focus:bg-white"/>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Email or Phone *</label>
+            <input id="inq-email" type="text" required placeholder="you@example.com or +91 ..." class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 focus:bg-white"/>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Topic *</label>
+            <select id="inq-subject" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 focus:bg-white">
+              <option value="Order & Delivery Help">Order &amp; Delivery Help</option>
+              <option value="Product / Ingredients Question">Product / Ingredients Question</option>
+              <option value="Bulk / Wholesale Inquiry">Bulk / Wholesale Inquiry</option>
+              <option value="Damaged / Replacement Request">Damaged / Replacement Request</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Message *</label>
+            <textarea id="inq-message" rows="4" required placeholder="How can we help you?" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-orange-500 focus:bg-white resize-none"></textarea>
+          </div>
+          <div id="inq-success" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">
+            Thank you! Your message has been received. Our team will get back to you shortly.
+          </div>
+          <button type="submit" class="w-full py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-extrabold uppercase tracking-widest rounded-xl shadow-md transition-all">
+            Send Message →
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/919183892226?text=Hi%20Sprinkld%20team,%20I%20have%20an%20inquiry%20about%20your%20spices." target="_blank" class="whatsapp-floating-btn" title="Chat on WhatsApp (+91 9183892226)">
+    <i class="fa-brands fa-whatsapp text-2xl"></i>
+  </a>
+
+  <!-- FOOTER -->
+  <footer class="bg-black text-white py-10 sm:py-12 px-5 sm:px-12 border-t border-gray-900">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 text-center sm:text-left gap-4">
+      <p>© 2026 Sprinkld Artisanal Spices. 100% Pure Vegetarian Certified.</p>
+      <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="shop.html" class="hover:text-white">Shop</a>
+        <a href="faq.html" class="text-orange-400 font-bold">Contact &amp; FAQ</a>
+        <a href="policies.html#shipping" class="hover:text-white">Shipping</a>
+        <a href="policies.html#refunds" class="hover:text-white">Refunds</a>
+        <a href="policies.html#privacy" class="hover:text-white">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Accordion toggle
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const body = item.querySelector('.faq-body');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isOpen = !body.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-body').forEach(b => b.classList.add('hidden'));
+        document.querySelectorAll('.faq-toggle .material-symbols-outlined').forEach(i => i.classList.remove('rotate-180'));
+
+        if (!isOpen) {
+          body.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        }
+      });
+    });
+
+    // Open first FAQ item by default
+    const firstFaq = document.querySelector('.faq-toggle');
+    if (firstFaq) firstFaq.click();
+
+    // Save inquiry to localStorage so it appears live in Admin -> Reviews & Inquiries
+    const inqForm = document.getElementById('contact-inquiry-form');
+    if (inqForm) {
+      inqForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inq-name').value.trim();
+        const email = document.getElementById('inq-email').value.trim();
+        const subject = document.getElementById('inq-subject').value;
+        const message = document.getElementById('inq-message').value.trim();
+        if (!name || !email || !message) return;
+
+        try {
+          const existing = JSON.parse(localStorage.getItem('sprinkld_inquiries') || '[]');
+          existing.unshift({
+            id: 'INQ-' + Math.floor(100 + Math.random() * 900),
+            name,
+            email,
+            subject,
+            message,
+            date: new Date().toISOString(),
+            status: 'Pending'
+          });
+          localStorage.setItem('sprinkld_inquiries', JSON.stringify(existing));
+        } catch (err) {}
+
+        inqForm.reset();
+        const ok = document.getElementById('inq-success');
+        if (ok) ok.classList.remove('hidden');
+        if (typeof showToast === 'function') showToast('Message sent! We will reply shortly.', 'mark_email_read');
+      });
+    }
+  </script>
+</body>
+</html>
