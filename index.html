@@ -98,10 +98,9 @@
       <!-- Desktop Nav Navigation Links -->
       <nav class="hidden lg:flex items-center gap-7 text-xs font-bold uppercase tracking-wider text-gray-800">
         <a href="index.html" class="text-orange-600 border-b-2 border-orange-500 pb-1">Home</a>
+        <a href="#pouches-100g" class="hover:text-orange-600 transition-colors pb-1">100g Pouches</a>
+        <a href="#pouches-200g" class="hover:text-orange-600 transition-colors pb-1 text-orange-600">200g Pouches</a>
         <a href="shop.html" class="hover:text-orange-600 transition-colors pb-1">All Spices</a>
-        <a href="#powdered-packets" class="hover:text-orange-600 transition-colors pb-1 text-orange-600">200g Packets</a>
-        <a href="shop.html" class="hover:text-orange-600 transition-colors pb-1">Single Terroirs</a>
-        <a href="shop.html" class="hover:text-orange-600 transition-colors pb-1">Gift Vaults</a>
         <a href="story.html" class="hover:text-orange-600 transition-colors pb-1">Provenance</a>
       </nav>
 
@@ -202,10 +201,9 @@
         </div>
         <div class="flex flex-col space-y-3 text-sm font-bold uppercase tracking-wider text-gray-800">
           <a href="index.html" class="text-orange-600 py-1.5 border-b border-orange-100">Home</a>
-          <a href="#powdered-packets" class="hover:text-orange-600 py-1.5 border-b border-gray-50 text-orange-600">200g Spice Packets</a>
-          <a href="shop.html" class="hover:text-orange-600 py-1.5 border-b border-gray-50">Shop Spices</a>
-          <a href="shop.html" class="hover:text-orange-600 py-1.5 border-b border-gray-50">Single Terroirs</a>
-          <a href="shop.html" class="hover:text-orange-600 py-1.5 border-b border-gray-50">Gift Vaults</a>
+          <a href="#pouches-100g" class="hover:text-orange-600 py-1.5 border-b border-gray-50">100g Pouches</a>
+          <a href="#pouches-200g" class="hover:text-orange-600 py-1.5 border-b border-gray-50 text-orange-600">200g Pouches</a>
+          <a href="shop.html" class="hover:text-orange-600 py-1.5 border-b border-gray-50">Shop All Spices</a>
           <a href="story.html" class="hover:text-orange-600 py-1.5">Our Provenance</a>
         </div>
       </div>
@@ -307,425 +305,295 @@
   </section>
 
   <!-- ========================================== -->
-  <!-- 5. BESTSELLING PRODUCT SHOWCASE (MOBILE 2-CARD GRID + HOLD TO VIEW INFO) -->
+  <!-- 5. 100g LAUNCH POUCHES (MOBILE 2-CARD GRID + HOLD TO VIEW INFO) -->
   <!-- ========================================== -->
-  <section class="py-10 sm:py-14 px-3 sm:px-8 bg-[#fbf9f6] border-y border-gray-200/60">
+  <section id="pouches-100g" class="py-10 sm:py-14 px-3 sm:px-8 bg-[#fbf9f6] border-y border-gray-200/60">
     <div class="max-w-7xl mx-auto">
-      
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-10">
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Single-Origin Terroirs</span>
-            <span class="text-[10px] text-gray-400 bg-white px-2 py-0.5 rounded-full border border-gray-200 flex items-center gap-1">
-              <span class="material-symbols-outlined text-xs text-orange-500">touch_app</span> Press & hold card for notes
-            </span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Signature Everyday Blends</span>
+            <span class="px-2 py-0.5 bg-black text-orange-400 text-[9px] font-extrabold rounded-full uppercase tracking-wider border border-orange-500/40">100g Pouches</span>
           </div>
-          <h2 class="font-display text-2xl sm:text-4xl font-bold text-gray-950 mt-1">Bestselling Single Terroirs</h2>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-gray-950 mt-1">100g Pouches</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">Chaat Masala, Chana Masala, Garam Masala &amp; Zeeravan in aroma-lock pouches.</p>
         </div>
-        <a href="shop.html" class="mt-3 sm:mt-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white border border-gray-300 text-xs font-bold uppercase tracking-wider text-gray-900 hover:text-orange-600 hover:border-orange-500 inline-flex items-center gap-1.5 shadow-sm transition-all self-start sm:self-auto">
-          <span>View All 12 Terroirs</span>
+        <a href="shop.html#pouches-100g" class="mt-3 sm:mt-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white border border-gray-300 text-xs font-bold uppercase tracking-wider text-gray-900 hover:text-orange-600 hover:border-orange-500 inline-flex items-center gap-1.5 shadow-sm transition-all self-start sm:self-auto">
+          <span>Shop All Spices</span>
           <span class="material-symbols-outlined text-sm">east</span>
         </a>
       </div>
-
-      <!-- 2 Cards per row on Mobile (Amazon Style), 4 on Desktop -->
       <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-        
-        <!-- Product 1: Kashmiri Mogra Saffron -->
-        <div class="product-card bg-white p-2.5 sm:p-4 flex flex-col justify-between relative shadow-sm cursor-pointer select-none"
-             data-title="Kashmiri Mogra Saffron (Grade 1)"
-             data-terroir="Pampore High Valley · Kashmir"
-             data-full-desc="Handpicked all-red supreme grade stigmas from the high-altitude fields of Pampore. Lab-certified >8.5% natural crocin content delivers radiant golden saffron strands, exquisite floral aromatics, and rich therapeutic purity."
-             data-weight="5g Luxury Tin · Harvest 2024">
-          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-black text-orange-400 text-[8px] sm:text-[10px] font-extrabold uppercase rounded-full shadow-md z-10 border border-orange-500/40">-20%</span>
-          
+        <!-- Chaat Masala (100g) -->
+        <div class="product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
+             data-product-id="chaat-masala-100g"
+             data-title="Chaat Masala (100g)"
+             data-terroir="Tangy Signature Blend"
+             data-full-desc="Bright, lip-smacking chaat masala crafted with sun-dried raw mango (amchur), kala namak, roasted cumin, black pepper, and aromatic spices. Sealed in an airtight 100g freshness-lock pouch."
+             data-weight="100g Pouch">
+          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-black text-orange-400 border border-orange-500/40 text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">100g Pouch</span>
           <div>
-            <div class="product-image-frame w-full h-32 sm:h-48 md:h-56 rounded-lg sm:rounded-xl bg-white mb-2 sm:mb-4 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/product_saffron.jpg" alt="Sprinkled Kashmiri Saffron" class="w-full h-full object-contain"/>
+            <div class="product-image-frame w-full h-32 sm:h-48 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
+              <img src="assets/packet_poha_masala.jpg" alt="Sprinkld Chaat Masala (100g)" class="w-full h-full object-contain"/>
             </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Pampore Valley · Kashmir</p>
-            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Kashmiri Mogra Saffron (Grade 1)</h3>
-            
+            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Tangy Signature Blend</p>
+            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Chaat Masala</h3>
             <div class="flex items-center gap-1 mt-1">
               <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
-              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(184)</span>
+              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(64)</span>
             </div>
-            
-            <!-- Short concise description snippet -->
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">All-red handpicked stigmas with >8.5% crocin.</p>
+            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Tangy, zesty blend for fruits, snacks, raita &amp; chaats.</p>
           </div>
-
           <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
             <div>
-              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹1,100</span>
-              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹899</span>
+              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹150</span>
+              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹119</span>
             </div>
-            <button onclick="addToCart({id:'kashmiri-saffron', name:'Kashmiri Mogra Saffron', price:899.00, originalPrice:1100.00, terroir:'Pampore, Kashmir', weight:'5g Luxury Tin', image:'assets/product_saffron.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
+            <button onclick="addToCart({id:'chaat-masala-100g', name:'Chaat Masala (100g)', price:119, originalPrice:150, terroir:'Tangy Signature Blend', weight:'100g Pouch', image:'assets/packet_poha_masala.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
               + Add
             </button>
           </div>
         </div>
 
-        <!-- Product 2: Tellicherry Black Pepper -->
-        <div class="product-card bg-white p-2.5 sm:p-4 flex flex-col justify-between relative shadow-sm cursor-pointer select-none"
-             data-title="Tellicherry Extra Bold Black Pepper"
-             data-terroir="Wayanad Coast · Kerala"
-             data-full-desc="4.25mm jumbo sun-cured black peppercorns harvested from old-growth vines in Wayanad. Delivers an initial rush of pine, citrus, and sweet floral terpenes before unfolding into deep, resonant gastronomic heat."
-             data-weight="85g Glass Jar · Lot 14">
-          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-black text-orange-400 text-[8px] sm:text-[10px] font-extrabold uppercase rounded-full shadow-md z-10 border border-orange-500/40">-17%</span>
-          
+        <!-- Chana Masala (100g) -->
+        <div class="product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
+             data-product-id="chana-masala-100g"
+             data-title="Chana Masala (100g)"
+             data-terroir="North Indian Heritage Blend"
+             data-full-desc="Slow-roasted whole spices including coriander, anardana, dried ginger, clove, and black cardamom milled fresh for rich, restaurant-style chana masala at home. Packed in a 100g pouch."
+             data-weight="100g Pouch">
+          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-black text-orange-400 border border-orange-500/40 text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">100g Pouch</span>
           <div>
-            <div class="product-image-frame w-full h-32 sm:h-48 md:h-56 rounded-lg sm:rounded-xl bg-white mb-2 sm:mb-4 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/product_pepper.jpg" alt="Sprinkled Tellicherry Pepper" class="w-full h-full object-contain"/>
+            <div class="product-image-frame w-full h-32 sm:h-48 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
+              <img src="assets/packet_garam_masala.jpg" alt="Sprinkld Chana Masala (100g)" class="w-full h-full object-contain"/>
             </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Wayanad · Kerala</p>
-            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Tellicherry Extra Bold Black Pepper</h3>
-            
+            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">North Indian Heritage Blend</p>
+            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Chana Masala</h3>
             <div class="flex items-center gap-1 mt-1">
               <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
-              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(210)</span>
+              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(52)</span>
             </div>
-            
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">4.25mm jumbo peppercorns with pine and citrus heat.</p>
+            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Bold, aromatic blend crafted for classic Punjabi chole.</p>
           </div>
-
           <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
             <div>
-              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹420</span>
-              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹349</span>
+              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹160</span>
+              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹129</span>
             </div>
-            <button onclick="addToCart({id:'tellicherry-pepper', name:'Tellicherry Extra Bold Black Pepper', price:349.00, originalPrice:420.00, terroir:'Wayanad, Kerala', weight:'85g Glass Jar', image:'assets/product_pepper.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
+            <button onclick="addToCart({id:'chana-masala-100g', name:'Chana Masala (100g)', price:129, originalPrice:160, terroir:'North Indian Heritage Blend', weight:'100g Pouch', image:'assets/packet_garam_masala.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
               + Add
             </button>
           </div>
         </div>
 
-        <!-- Product 3: Kashmiri Red Chilli -->
-        <div class="product-card bg-white p-2.5 sm:p-4 flex flex-col justify-between relative shadow-sm cursor-pointer select-none"
-             data-title="Kashmiri Degi Red Chilli Powder"
-             data-terroir="Himalayan Foothills · Kashmir"
-             data-full-desc="Finely stone-milled under 32°C from stemless, sun-cured Kashmiri whole chillies. Renowned for its radiant natural crimson red pigmentation and gentle, sweet warmth (1,500 SHU) with zero artificial coloring."
-             data-weight="100g Glass Jar · Satvic Milled">
-          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-black text-orange-400 text-[8px] sm:text-[10px] font-extrabold uppercase rounded-full shadow-md z-10 border border-orange-500/40">-25%</span>
-          
+        <!-- Garam Masala (100g) -->
+        <div class="product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
+             data-product-id="garam-masala-100g"
+             data-title="Garam Masala (100g)"
+             data-terroir="12-Spice Master Blend"
+             data-full-desc="12 royal whole spices roasted on iron tava and slow-ground into a deeply fragrant finishing blend. Packed in a 100g aroma-lock pouch to elevate curries, dals, and sabzis."
+             data-weight="100g Pouch">
+          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-black text-orange-400 border border-orange-500/40 text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">100g Pouch</span>
           <div>
-            <div class="product-image-frame w-full h-32 sm:h-48 md:h-56 rounded-lg sm:rounded-xl bg-white mb-2 sm:mb-4 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/product_chilli.jpg" alt="Sprinkled Kashmiri Red Chilli" class="w-full h-full object-contain"/>
+            <div class="product-image-frame w-full h-32 sm:h-48 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
+              <img src="assets/packet_garam_masala.jpg" alt="Sprinkld Garam Masala (100g)" class="w-full h-full object-contain"/>
             </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Himalayan Foothills · Kashmir</p>
-            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Kashmiri Degi Red Chilli Powder</h3>
-            
-            <div class="flex items-center gap-1 mt-1">
-              <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
-              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(142)</span>
-            </div>
-            
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Silky crimson powder providing brilliant red color & sweet heat.</p>
-          </div>
-
-          <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
-            <div>
-              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹399</span>
-              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹299</span>
-            </div>
-            <button onclick="addToCart({id:'kashmiri-chilli', name:'Kashmiri Degi Red Chilli Powder', price:299.00, originalPrice:399.00, terroir:'Kashmir Valley', weight:'100g Glass Jar', image:'assets/product_chilli.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-md">
-              + Add
-            </button>
-          </div>
-        </div>
-
-        <!-- Product 4: Alleppey Green Cardamom -->
-        <div class="product-card bg-white p-2.5 sm:p-4 flex flex-col justify-between relative shadow-sm cursor-pointer select-none"
-             data-title="Alleppey Extra Bold Green Cardamom"
-             data-terroir="Cardamom Hills · Alleppey"
-             data-full-desc="8mm jumbo emerald green pods cultivated in the high-mist rainforest slopes of Alleppey. Packed with dark essential oil-rich seeds bursting with refreshing eucalyptus, floral camphor, and sweet citrus notes."
-             data-weight="100g Glass Jar · First Pick">
-          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2.5 py-0.5 sm:py-1 bg-black text-orange-400 text-[8px] sm:text-[10px] font-extrabold uppercase rounded-full shadow-md z-10 border border-orange-500/40">-15%</span>
-          
-          <div>
-            <div class="product-image-frame w-full h-32 sm:h-48 md:h-56 rounded-lg sm:rounded-xl bg-white mb-2 sm:mb-4 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/product_cardamom.jpg" alt="Sprinkled Green Cardamom" class="w-full h-full object-contain"/>
-            </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Cardamom Hills · Alleppey</p>
-            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Alleppey Extra Bold Green Cardamom</h3>
-            
+            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">12-Spice Master Blend</p>
+            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Garam Masala</h3>
             <div class="flex items-center gap-1 mt-1">
               <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
               <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(98)</span>
             </div>
-            
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">8mm plump emerald pods bursting with camphor & citrus oils.</p>
+            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Slow-roasted 12-spice aromatic finishing blend.</p>
           </div>
-
           <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
             <div>
-              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹530</span>
-              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹450</span>
+              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹189</span>
+              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹149</span>
             </div>
-            <button onclick="addToCart({id:'alleppey-cardamom', name:'Alleppey Extra Bold Green Cardamom', price:450.00, originalPrice:530.00, terroir:'Alleppey, Kerala', weight:'100g Glass Jar', image:'assets/product_cardamom.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-md">
+            <button onclick="addToCart({id:'garam-masala-100g', name:'Garam Masala (100g)', price:149, originalPrice:189, terroir:'12-Spice Master Blend', weight:'100g Pouch', image:'assets/packet_garam_masala.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
               + Add
             </button>
           </div>
         </div>
 
-      </div>
-
+        <!-- Zeeravan (100g) -->
+        <div class="product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
+             data-product-id="zeeravan-100g"
+             data-title="Zeeravan (100g)"
+             data-terroir="Malwa Heritage · Indore"
+             data-full-desc="The authentic Indori Jeeravan seasoning containing 16 roasted digestive spices including amchur, black salt, roasted cumin, clove, and dry ginger. Sealed in a 100g freshness pouch."
+             data-weight="100g Pouch">
+          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-black text-orange-400 border border-orange-500/40 text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">100g Pouch</span>
+          <div>
+            <div class="product-image-frame w-full h-32 sm:h-48 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
+              <img src="assets/packet_poha_masala.jpg" alt="Sprinkld Zeeravan (100g)" class="w-full h-full object-contain"/>
+            </div>
+            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Malwa Heritage · Indore</p>
+            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Zeeravan</h3>
+            <div class="flex items-center gap-1 mt-1">
+              <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
+              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(126)</span>
+            </div>
+            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Authentic Indori Jeeravan sprinkle for poha &amp; snacks.</p>
+          </div>
+          <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
+            <div>
+              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹140</span>
+              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹109</span>
+            </div>
+            <button onclick="addToCart({id:'zeeravan-100g', name:'Zeeravan (100g)', price:109, originalPrice:140, terroir:'Malwa Heritage · Indore', weight:'100g Pouch', image:'assets/packet_poha_masala.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
+              + Add
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================== -->
-  <!-- 5.5 ARTISANAL GROUND SPICE PACKETS (200g ECO POUCHES) -->
+  <!-- 5.5 200g LAUNCH POUCHES -->
   <!-- ========================================== -->
-  <section id="powdered-packets" class="py-10 sm:py-14 px-3 sm:px-8 bg-white border-b border-gray-200/60">
+  <section id="pouches-200g" class="py-10 sm:py-14 px-3 sm:px-8 bg-white border-b border-gray-200/60">
     <div class="max-w-7xl mx-auto">
-      
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-10">
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Freshly Stone-Milled Powders</span>
-            <span class="px-2 py-0.5 bg-orange-100 text-orange-950 text-[9px] font-extrabold rounded-full uppercase tracking-wider border border-orange-200">200gm Packets</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-widest text-orange-600">Pure Stone-Milled Basics</span>
+            <span class="px-2 py-0.5 bg-orange-100 text-orange-950 text-[9px] font-extrabold rounded-full uppercase tracking-wider border border-orange-200">200g Pouches</span>
           </div>
-          <h2 class="font-display text-2xl sm:text-4xl font-bold text-gray-950 mt-1">Artisanal Ground Spices (200g Packets)</h2>
-          <p class="text-xs sm:text-sm text-gray-500 mt-1">Pure unadulterated spice powders sealed in 200g aroma-lock resealable zipper pouches.</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-gray-950 mt-1">200g Pouches</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">Mirchi, Dhaniya, Haldi &amp; K. Mirchi sealed fresh in 200g zipper pouches.</p>
         </div>
         <div class="mt-3 sm:mt-0 text-[10px] sm:text-xs text-gray-400 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200 flex items-center gap-1.5 self-start sm:self-auto">
-          <span class="material-symbols-outlined text-xs text-orange-500">touch_app</span> Press & hold packet for tasting notes
+          <span class="material-symbols-outlined text-xs text-orange-500">touch_app</span> Press &amp; hold packet for notes
         </div>
       </div>
-
-      <!-- Uniform 2 Cards on Mobile (Amazon Style), 5 Cards on Desktop -->
-      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
-        
-        <!-- Packet 1: Lal Mirch -->
-        <div class="product-card bg-[#fbf9f6] p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
-             data-title="Kashmiri Lal Mirch Powder (200g)"
-             data-terroir="Pampore & Jammu Valley · Kashmir"
-             data-full-desc="100% pure stemless Kashmiri red chillies, stone-milled under 32°C in micro-batches. Packed in a 200gm freshness-lock resealable zipper packet. Delivers deep crimson natural colour with mild, sweet warmth and zero artificial dye."
-             data-weight="200gm Resealable Pouch">
+      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        <!-- Mirchi (200g) -->
+        <div class="product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
+             data-product-id="mirchi-200g"
+             data-title="Mirchi (200g)"
+             data-terroir="Pure Red Chilli Powder"
+             data-full-desc="Carefully cleaned, sun-dried red chillies stone-ground in small batches for rich colour and bold, balanced everyday heat with zero artificial dye or fillers. Sealed in a 200g pouch."
+             data-weight="200g Pouch">
           <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-orange-500 text-white text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">200g Pouch</span>
-          
           <div>
-            <div class="product-image-frame w-full h-32 sm:h-44 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/packet_lal_mirch.jpg" alt="Sprinkld Lal Mirch 200g Packet" class="w-full h-full object-contain"/>
+            <div class="product-image-frame w-full h-32 sm:h-48 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
+              <img src="assets/packet_lal_mirch.jpg" alt="Sprinkld Mirchi (200g)" class="w-full h-full object-contain"/>
             </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Kashmir Valley</p>
-            <h3 class="font-bold text-xs sm:text-sm text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Kashmiri Lal Mirch Powder</h3>
-            
+            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Pure Red Chilli Powder</p>
+            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Mirchi</h3>
             <div class="flex items-center gap-1 mt-1">
-              <span class="text-orange-500 text-[10px] font-bold">★★★★★</span>
-              <span class="text-[9px] text-gray-400 font-semibold">(248)</span>
+              <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
+              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(134)</span>
             </div>
-            
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 line-clamp-1">Vibrant ruby red chili powder with natural mild heat.</p>
+            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Everyday vibrant red chilli powder with balanced heat.</p>
           </div>
+          <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
+            <div>
+              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹240</span>
+              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹189</span>
+            </div>
+            <button onclick="addToCart({id:'mirchi-200g', name:'Mirchi (200g)', price:189, originalPrice:240, terroir:'Pure Red Chilli Powder', weight:'200g Pouch', image:'assets/packet_lal_mirch.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
+              + Add
+            </button>
+          </div>
+        </div>
 
-          <div class="mt-3 pt-2 border-t border-gray-200/60 flex items-center justify-between gap-1">
+        <!-- Dhaniya (200g) -->
+        <div class="product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
+             data-product-id="dhaniya-200g"
+             data-title="Dhaniya (200g)"
+             data-terroir="Ramganj Mandi · Rajasthan"
+             data-full-desc="Cold-milled whole coriander seeds with unextracted natural aromatic oils. Delivers fresh citrusy top notes and deep earthen warmth. Packed in a 200g freshness-lock pouch."
+             data-weight="200g Pouch">
+          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-orange-500 text-white text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">200g Pouch</span>
+          <div>
+            <div class="product-image-frame w-full h-32 sm:h-48 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
+              <img src="assets/packet_dhaniya.jpg" alt="Sprinkld Dhaniya (200g)" class="w-full h-full object-contain"/>
+            </div>
+            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Ramganj Mandi · Rajasthan</p>
+            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Dhaniya</h3>
+            <div class="flex items-center gap-1 mt-1">
+              <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
+              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(95)</span>
+            </div>
+            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Cold-milled coriander powder rich in natural oils.</p>
+          </div>
+          <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
+            <div>
+              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹215</span>
+              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹169</span>
+            </div>
+            <button onclick="addToCart({id:'dhaniya-200g', name:'Dhaniya (200g)', price:169, originalPrice:215, terroir:'Ramganj Mandi · Rajasthan', weight:'200g Pouch', image:'assets/packet_dhaniya.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
+              + Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Haldi (200g) -->
+        <div class="product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
+             data-product-id="haldi-200g"
+             data-title="Haldi (200g)"
+             data-terroir="High-Curcumin Pure Turmeric"
+             data-full-desc="Pure, vibrant turmeric fingers stone-ground in micro-batches and sealed in an airtight 200g ziplock pouch for radiant golden colour, earthy aroma, and zero adulteration."
+             data-weight="200g Pouch">
+          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-orange-500 text-white text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">200g Pouch</span>
+          <div>
+            <div class="product-image-frame w-full h-32 sm:h-48 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
+              <img src="assets/packet_haldi.jpg" alt="Sprinkld Haldi (200g)" class="w-full h-full object-contain"/>
+            </div>
+            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">High-Curcumin Pure Turmeric</p>
+            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Haldi</h3>
+            <div class="flex items-center gap-1 mt-1">
+              <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
+              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(168)</span>
+            </div>
+            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Golden pure turmeric powder with natural curcumin.</p>
+          </div>
+          <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
+            <div>
+              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹250</span>
+              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹199</span>
+            </div>
+            <button onclick="addToCart({id:'haldi-200g', name:'Haldi (200g)', price:199, originalPrice:250, terroir:'High-Curcumin Pure Turmeric', weight:'200g Pouch', image:'assets/packet_haldi.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
+              + Add
+            </button>
+          </div>
+        </div>
+
+        <!-- K. Mirchi (200g) -->
+        <div class="product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
+             data-product-id="k-mirchi-200g"
+             data-title="K. Mirchi (200g)"
+             data-terroir="Kashmir Valley"
+             data-full-desc="100% pure stemless Kashmiri red chillies, stone-milled under 32°C in micro-batches. Packed in a 200g freshness-lock pouch for brilliant natural crimson colour and mild, sweet warmth."
+             data-weight="200g Pouch">
+          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-orange-500 text-white text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">200g Pouch</span>
+          <div>
+            <div class="product-image-frame w-full h-32 sm:h-48 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
+              <img src="assets/packet_lal_mirch.jpg" alt="Sprinkld K. Mirchi (200g)" class="w-full h-full object-contain"/>
+            </div>
+            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Kashmir Valley</p>
+            <h3 class="font-bold text-xs sm:text-base text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">K. Mirchi</h3>
+            <div class="flex items-center gap-1 mt-1">
+              <span class="text-orange-500 text-[10px] sm:text-xs font-bold">★★★★★</span>
+              <span class="text-[9px] sm:text-[11px] text-gray-400 font-semibold">(142)</span>
+            </div>
+            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 sm:mt-2 line-clamp-1">Kashmiri red chilli for deep crimson colour &amp; mild heat.</p>
+          </div>
+          <div class="mt-3 sm:mt-5 pt-2 sm:pt-3.5 border-t border-gray-100 flex items-center justify-between gap-1">
             <div>
               <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹320</span>
-              <span class="text-xs sm:text-base font-bold text-gray-950 sm:ml-1">₹249</span>
+              <span class="text-xs sm:text-lg font-bold text-gray-950 sm:ml-1">₹249</span>
             </div>
-            <button onclick="addToCart({id:'packet-lal-mirch', name:'Kashmiri Lal Mirch Powder (200g)', price:249.00, originalPrice:320.00, terroir:'Kashmir Valley', weight:'200gm Packet', image:'assets/packet_lal_mirch.jpg'})" class="px-2 sm:px-3.5 py-1 sm:py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-bold uppercase rounded-lg tracking-wider transition-all shadow-sm">
+            <button onclick="addToCart({id:'k-mirchi-200g', name:'K. Mirchi (200g)', price:249, originalPrice:320, terroir:'Kashmir Valley', weight:'200g Pouch', image:'assets/packet_lal_mirch.jpg'})" class="px-2.5 sm:px-5 py-1.5 sm:py-2 bg-orange-500 hover:bg-orange-600 text-white text-[10px] sm:text-xs font-bold uppercase rounded-lg sm:rounded-xl tracking-wider transition-all shadow-sm">
               + Add
             </button>
           </div>
         </div>
-
-        <!-- Packet 2: Haldi -->
-        <div class="product-card bg-[#fbf9f6] p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
-             data-title="Lakadong Turmeric Powder (200g)"
-             data-terroir="Jaintia Hills · Meghalaya"
-             data-full-desc="World-renowned Lakadong turmeric powder containing >7.5% natural bio-active curcumin. Single-estate stone-ground in micro-batches and sealed in an airtight 200gm ziplock pouch for radiant golden purity."
-             data-weight="200gm Resealable Pouch">
-          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-orange-500 text-white text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">200g Pouch</span>
-          
-          <div>
-            <div class="product-image-frame w-full h-32 sm:h-44 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/packet_haldi.jpg" alt="Sprinkld Haldi 200g Packet" class="w-full h-full object-contain"/>
-            </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Meghalaya · Lakadong</p>
-            <h3 class="font-bold text-xs sm:text-sm text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Lakadong Turmeric Powder (Haldi)</h3>
-            
-            <div class="flex items-center gap-1 mt-1">
-              <span class="text-orange-500 text-[10px] font-bold">★★★★★</span>
-              <span class="text-[9px] text-gray-400 font-semibold">(312)</span>
-            </div>
-            
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 line-clamp-1">>7.5% High Curcumin golden therapeutic turmeric.</p>
-          </div>
-
-          <div class="mt-3 pt-2 border-t border-gray-200/60 flex items-center justify-between gap-1">
-            <div>
-              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹299</span>
-              <span class="text-xs sm:text-base font-bold text-gray-950 sm:ml-1">₹229</span>
-            </div>
-            <button onclick="addToCart({id:'packet-haldi', name:'Lakadong Turmeric Powder (200g)', price:229.00, originalPrice:299.00, terroir:'Jaintia Hills, Meghalaya', weight:'200gm Packet', image:'assets/packet_haldi.jpg'})" class="px-2 sm:px-3.5 py-1 sm:py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-bold uppercase rounded-lg tracking-wider transition-all shadow-sm">
-              + Add
-            </button>
-          </div>
-        </div>
-
-        <!-- Packet 3: Dhaniya -->
-        <div class="product-card bg-[#fbf9f6] p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
-             data-title="Single-Origin Coriander Powder (200g)"
-             data-terroir="Ramganj Mandi · Rajasthan"
-             data-full-desc="Cold-milled whole coriander seeds with unextracted natural aromatic oils. Delivers fresh citrusy top notes and deep earthen warmth. Packed in a 200gm freshness ziplock pouch."
-             data-weight="200gm Resealable Pouch">
-          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-orange-500 text-white text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">200g Pouch</span>
-          
-          <div>
-            <div class="product-image-frame w-full h-32 sm:h-44 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/packet_dhaniya.jpg" alt="Sprinkld Dhaniya 200g Packet" class="w-full h-full object-contain"/>
-            </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Rajasthan Terroir</p>
-            <h3 class="font-bold text-xs sm:text-sm text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Pure Coriander Powder (Dhaniya)</h3>
-            
-            <div class="flex items-center gap-1 mt-1">
-              <span class="text-orange-500 text-[10px] font-bold">★★★★★</span>
-              <span class="text-[9px] text-gray-400 font-semibold">(176)</span>
-            </div>
-            
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 line-clamp-1">Slow stone-ground coriander with fragrant citrus aroma.</p>
-          </div>
-
-          <div class="mt-3 pt-2 border-t border-gray-200/60 flex items-center justify-between gap-1">
-            <div>
-              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹260</span>
-              <span class="text-xs sm:text-base font-bold text-gray-950 sm:ml-1">₹199</span>
-            </div>
-            <button onclick="addToCart({id:'packet-dhaniya', name:'Single-Origin Coriander Powder (200g)', price:199.00, originalPrice:260.00, terroir:'Ramganj Mandi, Rajasthan', weight:'200gm Packet', image:'assets/packet_dhaniya.jpg'})" class="px-2 sm:px-3.5 py-1 sm:py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-bold uppercase rounded-lg tracking-wider transition-all shadow-sm">
-              + Add
-            </button>
-          </div>
-        </div>
-
-        <!-- Packet 4: Garam Masala -->
-        <div class="product-card bg-[#fbf9f6] p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
-             data-title="Royal Roasted Garam Masala (200g)"
-             data-terroir="12-Spice Master Estate Blend"
-             data-full-desc="12 royal whole spices roasted on iron tava and slow-ground into a deeply fragrant finishing blend. Packed in a 200gm aroma packet. Elevates curries, dals, and gravies with intense aroma."
-             data-weight="200gm Resealable Pouch">
-          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-orange-500 text-white text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">200g Pouch</span>
-          
-          <div>
-            <div class="product-image-frame w-full h-32 sm:h-44 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/packet_garam_masala.jpg" alt="Sprinkld Garam Masala 200g Packet" class="w-full h-full object-contain"/>
-            </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">12-Spice Royal Blend</p>
-            <h3 class="font-bold text-xs sm:text-sm text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Royal Garam Masala Powder</h3>
-            
-            <div class="flex items-center gap-1 mt-1">
-              <span class="text-orange-500 text-[10px] font-bold">★★★★★</span>
-              <span class="text-[9px] text-gray-400 font-semibold">(289)</span>
-            </div>
-            
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 line-clamp-1">Slow roasted 12-spice artisanal Mughal blend.</p>
-          </div>
-
-          <div class="mt-3 pt-2 border-t border-gray-200/60 flex items-center justify-between gap-1">
-            <div>
-              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹399</span>
-              <span class="text-xs sm:text-base font-bold text-gray-950 sm:ml-1">₹299</span>
-            </div>
-            <button onclick="addToCart({id:'packet-garam-masala', name:'Royal Garam Masala Powder (200g)', price:299.00, originalPrice:399.00, terroir:'12-Spice Master Blend', weight:'200gm Packet', image:'assets/packet_garam_masala.jpg'})" class="px-2 sm:px-3.5 py-1 sm:py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-bold uppercase rounded-lg tracking-wider transition-all shadow-sm">
-              + Add
-            </button>
-          </div>
-        </div>
-
-        <!-- Packet 5: Poha Masala -->
-        <div class="product-card bg-[#fbf9f6] p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full"
-             data-title="Indori Jeeravan Poha Masala (200g)"
-             data-terroir="Malwa Heritage · Indore"
-             data-full-desc="The authentic Indori Jeeravan secret seasoning containing 16 roasted digestive spices including amchur, black salt, roasted cumin, clove, and dry ginger. Sealed in a 200gm fresh ziplock packet."
-             data-weight="200gm Resealable Pouch">
-          <span class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 px-1.5 sm:px-2 py-0.5 bg-orange-500 text-white text-[8px] sm:text-[9px] font-extrabold uppercase rounded-full shadow-md z-10">200g Pouch</span>
-          
-          <div>
-            <div class="product-image-frame w-full h-32 sm:h-44 rounded-lg bg-white mb-2 sm:mb-3 border border-gray-100 flex items-center justify-center p-1 sm:p-2">
-              <img src="assets/packet_poha_masala.jpg" alt="Sprinkld Poha Masala 200g Packet" class="w-full h-full object-contain"/>
-            </div>
-
-            <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">Indore · Malwa</p>
-            <h3 class="font-bold text-xs sm:text-sm text-gray-900 mt-0.5 sm:mt-1 leading-snug line-clamp-2">Indori Poha Masala (Jeeravan)</h3>
-            
-            <div class="flex items-center gap-1 mt-1">
-              <span class="text-orange-500 text-[10px] font-bold">★★★★★</span>
-              <span class="text-[9px] text-gray-400 font-semibold">(345)</span>
-            </div>
-            
-            <p class="text-[10px] sm:text-xs text-gray-500 mt-1 line-clamp-1">Zesty tangy 16-spice Jeeravan sprinkle for poha & snacks.</p>
-          </div>
-
-          <div class="mt-3 pt-2 border-t border-gray-200/60 flex items-center justify-between gap-1">
-            <div>
-              <span class="text-[10px] sm:text-xs text-gray-400 line-through block sm:inline">₹280</span>
-              <span class="text-xs sm:text-base font-bold text-gray-950 sm:ml-1">₹219</span>
-            </div>
-            <button onclick="addToCart({id:'packet-poha-masala', name:'Indori Poha Masala (200g)', price:219.00, originalPrice:280.00, terroir:'Malwa, Indore', weight:'200gm Packet', image:'assets/packet_poha_masala.jpg'})" class="px-2 sm:px-3.5 py-1 sm:py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-bold uppercase rounded-lg tracking-wider transition-all shadow-sm">
-              + Add
-            </button>
-          </div>
-        </div>
-
       </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- 6. MASTER RESERVE & GIFT VAULT -->
-  <!-- ========================================== -->
-  <section class="py-12 sm:py-16 px-3 sm:px-8 bg-white">
-    <div class="max-w-7xl mx-auto">
-      
-      <!-- Featured Teakwood Gift Vault Box Banner -->
-      <div class="hero-shadow-container bg-gradient-to-r from-gray-950 via-gray-900 to-black rounded-2xl sm:rounded-3xl overflow-hidden border border-gray-800 grid grid-cols-1 lg:grid-cols-12 items-center">
-        
-        <div class="lg:col-span-7 p-6 sm:p-12 lg:p-14 space-y-4 sm:space-y-5 text-white">
-          <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 bg-orange-500 text-gray-950 text-[10px] font-extrabold uppercase tracking-widest rounded-full shadow-lg">
-            <span>🎁 Handcrafted Limited Edition Master Vault</span>
-          </div>
-          
-          <h3 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
-            Grand Terroir 6-Jar Teakwood Curation Vault
-          </h3>
-          
-          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-light max-w-lg">
-            An heirloom brass-latched dark teakwood case containing 6 flagship single-estate harvests: Kashmiri Mogra Saffron, Tellicherry TGSEB Pepper, Alleppey Cardamom, Salem Turmeric, Royal Fried Rice Kit Botanicals, and Degi Chilli.
-          </p>
-          
-          <div class="flex items-baseline gap-3 pt-1 sm:pt-2">
-            <span class="font-display text-2xl sm:text-4xl font-extrabold text-orange-400">₹2,899</span>
-            <span class="text-xs sm:text-sm text-gray-500 line-through">₹3,500</span>
-            <span class="text-[11px] sm:text-xs font-bold text-emerald-400 uppercase">Save ₹601 · Free Express Shipping</span>
-          </div>
-          
-          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
-            <button onclick="addToCart({id:'teakwood-vault', name:'Grand Terroir 6-Jar Teakwood Vault', price:2899.00, originalPrice:3500.00, terroir:'Multi-Estate Grand Cru', weight:'6 x 85g Glass Jars + Brass Spoon', image:'assets/hero_banner_3.jpg'})" class="bg-orange-500 hover:bg-orange-600 text-white px-7 sm:px-8 py-3 sm:py-3.5 rounded-xl text-xs font-extrabold uppercase tracking-widest transition-all shadow-xl hover:shadow-orange-500/30 text-center">
-              + Add Gift Vault to Cart
-            </button>
-            <a href="shop.html" class="border border-white/40 hover:bg-white hover:text-gray-950 text-white px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all text-center">
-              View Specifications
-            </a>
-          </div>
-        </div>
-
-        <!-- Teakwood Vault Image Frame -->
-        <div class="lg:col-span-5 h-64 sm:h-80 lg:h-full overflow-hidden bg-gray-950 flex items-center justify-center p-4">
-          <img src="assets/hero_banner_3.jpg" alt="Sprinkld 6-Jar Teakwood Vault" class="w-full h-full object-cover rounded-xl"/>
-        </div>
-
-      </div>
-
     </div>
   </section>
 
@@ -761,10 +629,10 @@
         <h4 class="font-bold text-orange-400 uppercase tracking-wider">Maison Catalog</h4>
         <ul class="space-y-2 text-gray-300">
           <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
-          <li><a href="#powdered-packets" class="hover:text-white transition-colors">200g Pure Spice Packets</a></li>
-          <li><a href="shop.html" class="hover:text-white transition-colors">Shop All Single Terroirs</a></li>
-          <li><a href="shop.html" class="hover:text-white transition-colors">Gift Vault Collections</a></li>
-          <li><a href="story.html" class="hover:text-white transition-colors">Provenance & Farmgate Story</a></li>
+          <li><a href="#pouches-100g" class="hover:text-white transition-colors">100g Pouches</a></li>
+          <li><a href="#pouches-200g" class="hover:text-white transition-colors">200g Pouches</a></li>
+          <li><a href="shop.html" class="hover:text-white transition-colors">Shop All Spices</a></li>
+          <li><a href="story.html" class="hover:text-white transition-colors">Provenance &amp; Farmgate Story</a></li>
         </ul>
       </div>
 

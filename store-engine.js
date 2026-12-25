@@ -358,15 +358,16 @@ function extractProductIdFromCard(card) {
 
 function createDynamicShopCard(prod) {
   const card = document.createElement('div');
-  const isPacket = prod.category === 'Powdered Packets';
+  const isPacket = true;
+  const is100g = String(prod.category || '').toLowerCase().includes('100');
   const orig = Number(prod.originalPrice || Math.round(prod.price * 1.25));
   const safeName = String(prod.name || 'Artisanal Spice').replace(/"/g, '&quot;');
   const safeTerroir = String(prod.terroir || 'Single Estate').replace(/"/g, '&quot;');
-  const safeWeight = String(prod.weight || 'Micro-Batch Pack').replace(/"/g, '&quot;');
+  const safeWeight = String(prod.weight || (is100g ? '100g Pouch' : '200g Pouch')).replace(/"/g, '&quot;');
   const safeDesc = String(prod.fullDesc || prod.shortDesc || 'Single-estate pure vegetarian harvest added via Sprinkld Admin.').replace(/"/g, '&quot;');
   const safeShort = String(prod.shortDesc || 'Fresh single-estate harvest packed in micro-batches.').replace(/</g, '&lt;');
-  const img = prod.image || (isPacket ? 'assets/packet_lal_mirch.jpg' : 'assets/product_pepper.jpg');
-  const badgeText = prod.badge || (isPacket ? 'NEW POUCH' : 'NEW HARVEST');
+  const img = prod.image || (is100g ? 'assets/packet_garam_masala.jpg' : 'assets/packet_lal_mirch.jpg');
+  const badgeText = prod.badge || (is100g ? '100g Pouch' : '200g Pouch');
 
   card.className = 'product-card bg-white p-2.5 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 flex flex-col justify-between relative shadow-sm cursor-pointer select-none hover:border-orange-300 transition-all h-full';
   card.setAttribute('data-product-id', prod.id);
@@ -516,14 +517,15 @@ function syncStorefrontProducts() {
     }
   }
 
-  // On shop.html, append any newly added custom admin products
-  const packetsGrid = document.querySelector('#powdered-packets .grid');
-  const terroirsGrid = document.querySelector('#whole-terroirs .grid');
-  if (packetsGrid || terroirsGrid) {
+  // On shop.html, append any newly added custom admin products into matching pouch section
+  const grid100g = document.querySelector('#pouches-100g .grid');
+  const grid200g = document.querySelector('#pouches-200g .grid');
+  if (grid100g || grid200g) {
     let addedDynamic = false;
     products.forEach(prod => {
       if (renderedIds.has(prod.id)) return;
-      const targetGrid = prod.category === 'Powdered Packets' ? (packetsGrid || terroirsGrid) : (terroirsGrid || packetsGrid);
+      const is100g = String(prod.category || '').toLowerCase().includes('100');
+      const targetGrid = is100g ? (grid100g || grid200g) : (grid200g || grid100g);
       if (!targetGrid) return;
       const card = createDynamicShopCard(prod);
       applyProductStateToCard(card, prod);
@@ -554,8 +556,8 @@ function initStoreSearch() {
 
       let totalMatches = 0;
       const sections = [
-        document.getElementById('powdered-packets'),
-        document.getElementById('whole-terroirs')
+        document.getElementById('pouches-100g'),
+        document.getElementById('pouches-200g')
       ].filter(Boolean);
 
       sections.forEach(sec => {

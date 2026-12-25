@@ -1,192 +1,155 @@
 /**
  * Sprinkld Artisanal Spices — Shared Catalog, Coupons & Storage Layer
+ * Launch Catalog: 4 x 100g Pouches + 4 x 200g Pouches
  * Single source of truth synced across index.html, shop.html, checkout.html, and admin.html.
  */
+
+const SPRINKLD_CATALOG_VERSION = 'launch-v1';
 
 const SPRINKLD_KEYS = {
   cart: 'sprinkld_cart',
   products: 'sprinkld_admin_products',
+  catalogVersion: 'sprinkld_catalog_version',
   coupons: 'sprinkld_admin_coupons',
   orders: 'sprinkld_order_history',
   customerInfo: 'sprinkld_customer_info'
 };
 
 const SPRINKLD_DEFAULT_PRODUCTS = [
+  // ==========================================
+  // 100g POUCHES (4 Launch Products)
+  // ==========================================
   {
-    id: 'packet-lal-mirch',
-    name: 'Kashmiri Lal Mirch Powder (200g)',
-    category: 'Powdered Packets',
-    terroir: 'Kashmir Valley',
-    weight: '200gm Pouch',
-    shortDesc: 'Vibrant ruby red chili powder with natural mild heat.',
-    fullDesc: '100% pure stemless Kashmiri red chillies, stone-milled under 32°C in micro-batches. Packed in a 200gm freshness-lock resealable zipper packet. Delivers deep crimson natural colour with mild, sweet warmth and zero artificial dye.',
+    id: 'chaat-masala-100g',
+    name: 'Chaat Masala (100g)',
+    category: '100g Pouches',
+    terroir: 'Tangy Signature Blend',
+    weight: '100g Pouch',
+    shortDesc: 'Tangy, zesty blend for fruits, snacks, raita & chaats.',
+    fullDesc: 'Bright, lip-smacking chaat masala crafted with sun-dried raw mango (amchur), kala namak, roasted cumin, black pepper, and aromatic spices. Sealed in an airtight 100g freshness-lock pouch.',
+    badge: '100g Pouch',
+    price: 119,
+    originalPrice: 150,
+    stock: 100,
+    salesCount: 64,
+    status: 'in_stock',
+    image: 'assets/packet_poha_masala.jpg'
+  },
+  {
+    id: 'chana-masala-100g',
+    name: 'Chana Masala (100g)',
+    category: '100g Pouches',
+    terroir: 'North Indian Heritage Blend',
+    weight: '100g Pouch',
+    shortDesc: 'Bold, aromatic blend crafted for classic Punjabi chole.',
+    fullDesc: 'Slow-roasted whole spices including coriander, anardana, dried ginger, clove, and black cardamom milled fresh for rich, restaurant-style chana masala at home. Packed in a 100g pouch.',
+    badge: '100g Pouch',
+    price: 129,
+    originalPrice: 160,
+    stock: 100,
+    salesCount: 52,
+    status: 'in_stock',
+    image: 'assets/packet_garam_masala.jpg'
+  },
+  {
+    id: 'garam-masala-100g',
+    name: 'Garam Masala (100g)',
+    category: '100g Pouches',
+    terroir: '12-Spice Master Blend',
+    weight: '100g Pouch',
+    shortDesc: 'Slow-roasted 12-spice aromatic finishing blend.',
+    fullDesc: '12 royal whole spices roasted on iron tava and slow-ground into a deeply fragrant finishing blend. Packed in a 100g aroma-lock pouch to elevate curries, dals, and sabzis.',
+    badge: '100g Pouch',
+    price: 149,
+    originalPrice: 189,
+    stock: 85,
+    salesCount: 98,
+    status: 'in_stock',
+    image: 'assets/packet_garam_masala.jpg'
+  },
+  {
+    id: 'zeeravan-100g',
+    name: 'Zeeravan (100g)',
+    category: '100g Pouches',
+    terroir: 'Malwa Heritage · Indore',
+    weight: '100g Pouch',
+    shortDesc: 'Authentic Indori Jeeravan sprinkle for poha & snacks.',
+    fullDesc: 'The authentic Indori Jeeravan seasoning containing 16 roasted digestive spices including amchur, black salt, roasted cumin, clove, and dry ginger. Sealed in a 100g freshness pouch.',
+    badge: '100g Pouch',
+    price: 109,
+    originalPrice: 140,
+    stock: 110,
+    salesCount: 126,
+    status: 'in_stock',
+    image: 'assets/packet_poha_masala.jpg'
+  },
+
+  // ==========================================
+  // 200g POUCHES (4 Launch Products)
+  // ==========================================
+  {
+    id: 'mirchi-200g',
+    name: 'Mirchi (200g)',
+    category: '200g Pouches',
+    terroir: 'Pure Red Chilli Powder',
+    weight: '200g Pouch',
+    shortDesc: 'Everyday vibrant red chilli powder with balanced heat.',
+    fullDesc: 'Carefully cleaned, sun-dried red chillies stone-ground in small batches for rich colour and bold, balanced everyday heat with zero artificial dye or fillers. Sealed in a 200g pouch.',
     badge: '200g Pouch',
-    price: 249,
-    originalPrice: 320,
-    stock: 84,
-    salesCount: 142,
+    price: 189,
+    originalPrice: 240,
+    stock: 120,
+    salesCount: 134,
     status: 'in_stock',
     image: 'assets/packet_lal_mirch.jpg'
   },
   {
-    id: 'packet-haldi',
-    name: 'Lakadong Turmeric Powder (200g)',
-    category: 'Powdered Packets',
-    terroir: 'Jaintia Hills · Meghalaya',
-    weight: '200gm Pouch',
-    shortDesc: '>7.5% High Curcumin golden organic turmeric powder.',
-    fullDesc: 'World-renowned Lakadong turmeric powder containing >7.5% natural bio-active curcumin. Single-estate stone-ground in micro-batches and sealed in an airtight 200gm ziplock pouch for radiant golden purity.',
-    badge: '200g Pouch',
-    price: 229,
-    originalPrice: 299,
-    stock: 96,
-    salesCount: 188,
-    status: 'in_stock',
-    image: 'assets/packet_haldi.jpg'
-  },
-  {
-    id: 'packet-dhaniya',
-    name: 'Single-Origin Coriander Powder (200g)',
-    category: 'Powdered Packets',
+    id: 'dhaniya-200g',
+    name: 'Dhaniya (200g)',
+    category: '200g Pouches',
     terroir: 'Ramganj Mandi · Rajasthan',
-    weight: '200gm Pouch',
-    shortDesc: 'Slow stone-ground coriander with unextracted citrus oils.',
-    fullDesc: 'Cold-milled whole coriander seeds with unextracted natural aromatic oils. Delivers fresh citrusy top notes and deep earthen warmth. Packed in a 200gm freshness ziplock pouch.',
+    weight: '200g Pouch',
+    shortDesc: 'Cold-milled coriander powder rich in natural oils.',
+    fullDesc: 'Cold-milled whole coriander seeds with unextracted natural aromatic oils. Delivers fresh citrusy top notes and deep earthen warmth. Packed in a 200g freshness-lock pouch.',
     badge: '200g Pouch',
-    price: 199,
-    originalPrice: 260,
+    price: 169,
+    originalPrice: 215,
     stock: 120,
     salesCount: 95,
     status: 'in_stock',
     image: 'assets/packet_dhaniya.jpg'
   },
   {
-    id: 'packet-garam-masala',
-    name: 'Royal Roasted Garam Masala (200g)',
-    category: 'Powdered Packets',
-    terroir: '12-Spice Master Estate Blend',
-    weight: '200gm Pouch',
-    shortDesc: 'Slow roasted 12-spice artisanal finishing blend.',
-    fullDesc: '12 royal whole spices roasted on iron tava and slow-ground into a deeply fragrant finishing blend. Packed in a 200gm aroma packet. Elevates curries, dals, and gravies with intense aroma.',
+    id: 'haldi-200g',
+    name: 'Haldi (200g)',
+    category: '200g Pouches',
+    terroir: 'High-Curcumin Pure Turmeric',
+    weight: '200g Pouch',
+    shortDesc: 'Golden pure turmeric powder with natural curcumin.',
+    fullDesc: 'Pure, vibrant turmeric fingers stone-ground in micro-batches and sealed in an airtight 200g ziplock pouch for radiant golden colour, earthy aroma, and zero adulteration.',
     badge: '200g Pouch',
-    price: 299,
-    originalPrice: 399,
-    stock: 45,
-    salesCount: 164,
+    price: 199,
+    originalPrice: 250,
+    stock: 115,
+    salesCount: 168,
     status: 'in_stock',
-    image: 'assets/packet_garam_masala.jpg'
+    image: 'assets/packet_haldi.jpg'
   },
   {
-    id: 'packet-poha-masala',
-    name: 'Indori Jeeravan Poha Masala (200g)',
-    category: 'Powdered Packets',
-    terroir: 'Malwa Heritage · Indore',
-    weight: '200gm Pouch',
-    shortDesc: 'Zesty tangy 16-spice Jeeravan digestive seasoning.',
-    fullDesc: 'The authentic Indori Jeeravan secret seasoning containing 16 roasted digestive spices including amchur, black salt, roasted cumin, clove, and dry ginger. Sealed in a 200gm fresh ziplock packet.',
+    id: 'k-mirchi-200g',
+    name: 'K. Mirchi (200g)',
+    category: '200g Pouches',
+    terroir: 'Kashmir Valley',
+    weight: '200g Pouch',
+    shortDesc: 'Kashmiri red chilli for deep crimson colour & mild heat.',
+    fullDesc: '100% pure stemless Kashmiri red chillies, stone-milled under 32°C in micro-batches. Packed in a 200g freshness-lock pouch for brilliant natural crimson colour and mild, sweet warmth.',
     badge: '200g Pouch',
-    price: 219,
-    originalPrice: 280,
-    stock: 62,
-    salesCount: 210,
-    status: 'in_stock',
-    image: 'assets/packet_poha_masala.jpg'
-  },
-  {
-    id: 'kashmiri-saffron',
-    name: 'Kashmiri Mogra Saffron (Grade 1)',
-    category: 'Amber Glass Jars',
-    terroir: 'Pampore · Kashmir',
-    weight: '5g Luxury Tin',
-    shortDesc: 'All-red handpicked stigmas with >8.5% crocin.',
-    fullDesc: 'Handpicked all-red supreme grade stigmas from the high-altitude fields of Pampore. Lab-certified >8.5% natural crocin content delivers radiant golden saffron strands, exquisite floral aromatics, and rich therapeutic purity.',
-    badge: '-20%',
-    price: 899,
-    originalPrice: 1100,
-    stock: 18,
-    salesCount: 89,
-    status: 'in_stock',
-    image: 'assets/product_saffron.jpg'
-  },
-  {
-    id: 'tellicherry-pepper',
-    name: 'Tellicherry Extra Bold Black Pepper',
-    category: 'Amber Glass Jars',
-    terroir: 'Wayanad · Kerala',
-    weight: '85g Glass Jar',
-    shortDesc: '4.25mm jumbo peppercorns with pine and citrus heat.',
-    fullDesc: '4.25mm jumbo sun-cured black peppercorns harvested from old-growth vines in Wayanad. Delivers an initial rush of pine, citrus, and sweet floral terpenes before unfolding into deep, resonant gastronomic heat.',
-    badge: '-17%',
-    price: 349,
-    originalPrice: 420,
-    stock: 75,
-    salesCount: 112,
-    status: 'in_stock',
-    image: 'assets/product_pepper.jpg'
-  },
-  {
-    id: 'kashmiri-chilli',
-    name: 'Kashmiri Degi Red Chilli Powder',
-    category: 'Amber Glass Jars',
-    terroir: 'Himalayan Foothills · Kashmir',
-    weight: '100g Glass Jar',
-    shortDesc: 'Silky crimson powder providing brilliant red color & sweet heat.',
-    fullDesc: 'Finely stone-milled under 32°C from stemless, sun-cured Kashmiri whole chillies. Renowned for its radiant natural crimson red pigmentation and gentle, sweet warmth (1,500 SHU) with zero artificial coloring.',
-    badge: '-25%',
-    price: 299,
-    originalPrice: 399,
-    stock: 54,
+    price: 249,
+    originalPrice: 320,
+    stock: 90,
     salesCount: 142,
     status: 'in_stock',
-    image: 'assets/product_chilli.jpg'
-  },
-  {
-    id: 'alleppey-cardamom',
-    name: 'Alleppey Extra Bold Green Cardamom',
-    category: 'Amber Glass Jars',
-    terroir: 'Cardamom Hills · Alleppey',
-    weight: '100g Glass Jar',
-    shortDesc: '8mm plump emerald pods bursting with camphor & citrus oils.',
-    fullDesc: '8mm jumbo emerald green pods cultivated in the high-mist rainforest slopes of Alleppey. Packed with dark essential oil-rich seeds bursting with refreshing eucalyptus, floral camphor, and sweet citrus notes.',
-    badge: '-15%',
-    price: 450,
-    originalPrice: 530,
-    stock: 28,
-    salesCount: 98,
-    status: 'in_stock',
-    image: 'assets/product_cardamom.jpg'
-  },
-  {
-    id: 'teakwood-vault',
-    name: 'Grand Terroir 6-Jar Teakwood Vault',
-    category: 'Gift Vaults',
-    terroir: 'Multi-Estate Grand Cru',
-    weight: '6 x 85g Glass Jars + Brass Spoon',
-    shortDesc: 'Handmade teakwood presentation box with 6 single-origins.',
-    fullDesc: 'Heirloom handcrafted teakwood vault with vintage brass latches containing 6 single-origin jars: Kashmiri Mogra Saffron, Tellicherry Pepper, Alleppey Cardamom, Salem Turmeric, Royal Fried Rice Kit Botanicals, and Degi Chilli.',
-    badge: 'VAULT',
-    price: 2899,
-    originalPrice: 3500,
-    stock: 14,
-    salesCount: 64,
-    status: 'in_stock',
-    image: 'assets/hero_banner_3.jpg'
-  },
-  {
-    id: 'fried-rice-kit',
-    name: 'Royal Fried Rice Kit Botanicals',
-    category: 'Gift Vaults',
-    terroir: 'Imperial Kitchen',
-    weight: 'Imperial Masala + Whole Spices Kit',
-    shortDesc: 'Complete fragrant botanicals kit for aromatic fried rice.',
-    fullDesc: 'Artisanal wok-tossed fried rice botanicals including stone-milled imperial aromatics, Ceylon sweet bark, star anise, tellicherry black peppercorns, and roasted saffron threads for restaurant-grade fragrant fried rice.',
-    badge: 'KIT',
-    price: 699,
-    originalPrice: 850,
-    stock: 36,
-    salesCount: 156,
-    status: 'in_stock',
-    image: 'assets/hero_banner_2.jpg'
+    image: 'assets/packet_lal_mirch.jpg'
   }
 ];
 
@@ -232,36 +195,25 @@ function sprinkldReadJson(key, fallback) {
 }
 
 function sprinkldGetProducts() {
+  const savedVersion = localStorage.getItem(SPRINKLD_KEYS.catalogVersion);
   const saved = sprinkldReadJson(SPRINKLD_KEYS.products, null);
-  if (!Array.isArray(saved) || saved.length === 0) {
-    return SPRINKLD_DEFAULT_PRODUCTS.map(p => ({ ...p }));
+
+  // Migrate older pre-launch demo catalog cleanly to the 8 launch pouches
+  if (savedVersion !== SPRINKLD_CATALOG_VERSION || !Array.isArray(saved) || saved.length === 0) {
+    const fresh = SPRINKLD_DEFAULT_PRODUCTS.map(p => ({ ...p }));
+    try {
+      localStorage.setItem(SPRINKLD_KEYS.catalogVersion, SPRINKLD_CATALOG_VERSION);
+      localStorage.setItem(SPRINKLD_KEYS.products, JSON.stringify(fresh));
+    } catch (e) {}
+    return fresh;
   }
 
-  // Merge in any newly added default storefront IDs missing from older saved lists
-  // (e.g., older admin seeds that lacked kashmiri-chilli / alleppey-cardamom / vaults)
-  const merged = saved
-    .map(p => {
-      if (p.id === 'green-cardamom' && !saved.some(x => x.id === 'alleppey-cardamom')) {
-        return { ...p, id: 'alleppey-cardamom' };
-      }
-      return { ...p };
-    });
-
-  SPRINKLD_DEFAULT_PRODUCTS.forEach(def => {
-    const existing = merged.find(p => p.id === def.id);
-    if (!existing) {
-      merged.push({ ...def });
-    } else if (!existing.shortDesc) {
-      existing.shortDesc = def.shortDesc;
-      existing.fullDesc = existing.fullDesc || def.fullDesc;
-    }
-  });
-
-  return merged;
+  return saved.map(p => ({ ...p }));
 }
 
 function sprinkldSaveProducts(products) {
   try {
+    localStorage.setItem(SPRINKLD_KEYS.catalogVersion, SPRINKLD_CATALOG_VERSION);
     localStorage.setItem(SPRINKLD_KEYS.products, JSON.stringify(products));
   } catch (e) {}
 }

@@ -157,15 +157,16 @@ const SEED_ORDERS = [
     email: 'priya.narang@gmail.com',
     city: 'Mumbai, Maharashtra',
     address: 'B-1402, Lodha Bellissimo, Mahalaxmi',
-    date: '2026-10-03T08:15:00Z',
+    date: '2026-12-24T08:15:00Z',
     status: 'Dispatched',
     trackingNumber: 'BLU94827101',
     courier: 'BlueDart Express',
     paymentMethod: 'UPI (Google Pay)',
-    total: 1147,
+    total: 597,
     items: [
-      { name: 'Kashmiri Mogra Saffron (Grade 1)', weight: '5g Luxury Tin', qty: 1, price: 899, image: 'assets/product_saffron.jpg' },
-      { name: 'Kashmiri Lal Mirch Powder (200g)', weight: '200gm Pouch', qty: 1, price: 249, image: 'assets/packet_lal_mirch.jpg' }
+      { name: 'K. Mirchi (200g)', weight: '200g Pouch', qty: 1, price: 249, image: 'assets/packet_lal_mirch.jpg' },
+      { name: 'Haldi (200g)', weight: '200g Pouch', qty: 1, price: 199, image: 'assets/packet_haldi.jpg' },
+      { name: 'Garam Masala (100g)', weight: '100g Pouch', qty: 1, price: 149, image: 'assets/packet_garam_masala.jpg' }
     ]
   },
   {
@@ -175,15 +176,15 @@ const SEED_ORDERS = [
     email: 'aditya.sharma@example.com',
     city: 'Indore, Madhya Pradesh',
     address: 'Flat 402, Royal Palms Heritage, Vijay Nagar',
-    date: '2026-10-02T19:40:00Z',
+    date: '2026-12-23T19:40:00Z',
     status: 'Packed at Estate',
     trackingNumber: 'BLU94827102',
     courier: 'BlueDart Express',
     paymentMethod: 'UPI (PhonePe)',
-    total: 697,
+    total: 456,
     items: [
-      { name: 'Indori Jeeravan Poha Masala (200g)', weight: '200gm Pouch', qty: 2, price: 219, image: 'assets/packet_poha_masala.jpg' },
-      { name: 'Kashmiri Lal Mirch Powder (200g)', weight: '200gm Pouch', qty: 1, price: 249, image: 'assets/packet_lal_mirch.jpg' }
+      { name: 'Zeeravan (100g)', weight: '100g Pouch', qty: 2, price: 109, image: 'assets/packet_poha_masala.jpg' },
+      { name: 'Chaat Masala (100g)', weight: '100g Pouch', qty: 2, price: 119, image: 'assets/packet_poha_masala.jpg' }
     ]
   },
   {
@@ -193,35 +194,16 @@ const SEED_ORDERS = [
     email: 'ananya.d@outlook.com',
     city: 'Pune, Maharashtra',
     address: '42, Baner Pashan Link Road',
-    date: '2026-10-02T14:20:00Z',
+    date: '2026-12-22T14:20:00Z',
     status: 'Delivered',
     trackingNumber: 'BLU94827099',
     courier: 'BlueDart Express',
     paymentMethod: 'Cards (Visa)',
-    total: 1446,
+    total: 616,
     items: [
-      { name: 'Lakadong Turmeric Powder (200g)', weight: '200gm Pouch', qty: 2, price: 229, image: 'assets/packet_haldi.jpg' },
-      { name: 'Royal Roasted Garam Masala (200g)', weight: '200gm Pouch', qty: 2, price: 299, image: 'assets/packet_garam_masala.jpg' },
-      { name: 'Tellicherry Extra Bold Black Pepper', weight: '100g Amber Jar', qty: 1, price: 349, image: 'assets/product_pepper.jpg' }
-    ]
-  },
-  {
-    orderId: 'SPK-67104',
-    customerName: 'Rohan Mehra',
-    phone: '+91 9811023945',
-    email: 'rohan.mehra@delhicap.in',
-    city: 'New Delhi, Delhi NCR',
-    address: 'C-7, Vasant Vihar, Block C',
-    date: '2026-10-01T11:05:00Z',
-    status: 'Delivered',
-    trackingNumber: 'BLU94827088',
-    courier: 'BlueDart Express',
-    paymentMethod: 'UPI (Paytm)',
-    total: 947,
-    items: [
-      { name: 'Idukki Royal Bold Green Cardamom (8mm)', weight: '75g Amber Jar', qty: 1, price: 499, image: 'assets/product_cardamom_orange.jpg' },
-      { name: 'Kashmiri Lal Mirch Powder (200g)', weight: '200gm Pouch', qty: 1, price: 249, image: 'assets/packet_lal_mirch.jpg' },
-      { name: 'Single-Origin Coriander Powder (200g)', weight: '200gm Pouch', qty: 1, price: 199, image: 'assets/packet_dhaniya.jpg' }
+      { name: 'Mirchi (200g)', weight: '200g Pouch', qty: 1, price: 189, image: 'assets/packet_lal_mirch.jpg' },
+      { name: 'Dhaniya (200g)', weight: '200g Pouch', qty: 1, price: 169, image: 'assets/packet_dhaniya.jpg' },
+      { name: 'Chana Masala (100g)', weight: '100g Pouch', qty: 2, price: 129, image: 'assets/packet_garam_masala.jpg' }
     ]
   }
 ];
@@ -536,13 +518,21 @@ function renderDashboardCharts() {
   if (ctxCat) {
     if (adminState.categoryChart) adminState.categoryChart.destroy();
 
+    // Dynamic category breakdown from live launch products
+    const sales100g = adminState.products
+      .filter(p => String(p.category || '').toLowerCase().includes('100'))
+      .reduce((s, p) => s + Number(p.salesCount || 0), 0);
+    const sales200g = adminState.products
+      .filter(p => String(p.category || '').toLowerCase().includes('200'))
+      .reduce((s, p) => s + Number(p.salesCount || 0), 0);
+
     adminState.categoryChart = new Chart(ctxCat, {
       type: 'doughnut',
       data: {
-        labels: ['200g Powdered Pouches', 'Whole Amber Glass Jars', 'Heritage Gift Vaults'],
+        labels: ['100g Pouches', '200g Pouches'],
         datasets: [{
-          data: [58, 32, 10],
-          backgroundColor: ['#f97316', '#d97706', '#10b981'],
+          data: [sales100g || 40, sales200g || 60],
+          backgroundColor: ['#f97316', '#d97706'],
           borderWidth: 0
         }]
       },
@@ -833,11 +823,11 @@ function handleAddNewProduct(e) {
     category,
     weight,
     price,
-    originalPrice: price * 1.25,
+    originalPrice: Math.round(price * 1.25),
     stock,
     salesCount: 0,
-    status: 'in_stock',
-    image: category === 'Powdered Packets' ? 'assets/packet_lal_mirch.jpg' : 'assets/product_pepper.jpg'
+    status: stock > 0 ? 'in_stock' : 'out_of_stock',
+    image: String(category).toLowerCase().includes('100') ? 'assets/packet_garam_masala.jpg' : 'assets/packet_lal_mirch.jpg'
   };
 
   adminState.products.unshift(newProd);
