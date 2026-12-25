@@ -39,6 +39,7 @@
       }
     };
   </script>
+  <script src="catalog-data.js" defer></script>
   <script src="store-engine.js" defer></script>
 </head>
 <body class="bg-surface text-on-surface antialiased font-body selection:bg-orange-500 selection:text-white">
@@ -106,12 +107,12 @@
 
       <!-- Center Search Bar (Pill Glass, Tablet & Desktop) -->
       <div class="hidden md:flex flex-1 max-w-xs lg:max-w-sm mx-2">
-        <div class="relative w-full flex items-center">
-          <input type="text" placeholder="Search Lal Mirch, Haldi, Dhaniya..." class="w-full bg-white/90 backdrop-blur-sm border border-gray-300/80 rounded-full pl-4 pr-10 py-2 text-xs text-gray-900 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 shadow-inner transition-all"/>
-          <a href="shop.html" class="absolute right-1 w-7 h-7 bg-orange-500 hover:bg-orange-600 text-white rounded-full flex items-center justify-center transition-colors shadow-sm">
+        <form class="header-search-form relative w-full flex items-center" action="shop.html" method="get">
+          <input name="q" type="search" placeholder="Search Lal Mirch, Haldi, Dhaniya..." class="w-full bg-white/90 backdrop-blur-sm border border-gray-300/80 rounded-full pl-4 pr-10 py-2 text-xs text-gray-900 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 shadow-inner transition-all"/>
+          <button type="submit" aria-label="Search spices" class="absolute right-1 w-7 h-7 bg-orange-500 hover:bg-orange-600 text-white rounded-full flex items-center justify-center transition-colors shadow-sm">
             <span class="material-symbols-outlined text-sm">search</span>
-          </a>
-        </div>
+          </button>
+        </form>
       </div>
 
       <!-- Right Action Utilities -->
@@ -123,7 +124,7 @@
         <!-- Cart Button -->
         <button onclick="toggleCartDrawer(true)" class="bg-black hover:bg-gray-900 text-white px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-full flex items-center gap-1.5 sm:gap-2 shadow-md hover:shadow-orange-500/20 border border-white/10 transition-all font-semibold">
           <span class="material-symbols-outlined text-base sm:text-lg text-orange-400">shopping_cart</span>
-          <span class="cart-header-btn-text text-[10px] sm:text-xs tracking-wider font-bold">₹1,248 (2)</span>
+          <span class="cart-header-btn-text text-[10px] sm:text-xs tracking-wider font-bold">₹0 (0)</span>
         </button>
 
         <!-- Mobile Menu Trigger -->
@@ -136,12 +137,12 @@
 
     <!-- Mobile Search Bar (Visible on Mobile Screens under Header) -->
     <div class="px-3 pb-2 pt-0.5 md:hidden">
-      <div class="relative w-full flex items-center">
-        <input type="text" placeholder="Search pure spices, 200g packets..." class="w-full bg-white border border-gray-200 rounded-full pl-3.5 pr-9 py-1.5 text-xs text-gray-900 focus:outline-none focus:border-orange-500 shadow-inner"/>
-        <a href="shop.html" class="absolute right-1 w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center shadow-sm">
+      <form class="header-search-form relative w-full flex items-center" action="shop.html" method="get">
+        <input name="q" type="search" placeholder="Search pure spices, 200g packets..." class="w-full bg-white border border-gray-200 rounded-full pl-3.5 pr-9 py-1.5 text-xs text-gray-900 focus:outline-none focus:border-orange-500 shadow-inner"/>
+        <button type="submit" aria-label="Search spices" class="absolute right-1 w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center shadow-sm">
           <span class="material-symbols-outlined text-xs">search</span>
-        </a>
-      </div>
+        </button>
+      </form>
     </div>
   </header>
 

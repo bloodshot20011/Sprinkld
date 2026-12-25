@@ -97,6 +97,21 @@
       </div>
     </div>
 
+    <!-- Empty Cart State (Shown when cart has no items) -->
+    <div id="empty-cart-state" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-8 sm:p-10 border border-gray-200/90 shadow-sm text-center space-y-4">
+      <div class="w-16 h-16 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center mx-auto border border-orange-200">
+        <span class="material-symbols-outlined text-3xl">shopping_bag</span>
+      </div>
+      <h1 class="font-display text-2xl font-bold text-gray-950">Your Spice Bag is Empty</h1>
+      <p class="text-xs sm:text-sm text-gray-500 leading-relaxed">Add single-estate whole spices or our 200g luxury powdered packets to proceed to checkout.</p>
+      <div class="pt-2">
+        <a href="shop.html" class="inline-flex items-center gap-2 px-7 py-3.5 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-extrabold uppercase tracking-widest shadow-md transition-all">
+          <span>Browse All Spices</span>
+          <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
     <!-- Active Checkout Form Section -->
     <div id="checkout-flow-container" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
@@ -117,28 +132,28 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Full Name *</label>
-                <input type="text" id="cust-name" required value="Aditya Sharma" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
+                <input type="text" id="cust-name" required placeholder="e.g. Aditya Sharma" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
               </div>
               <div>
                 <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">WhatsApp / Phone *</label>
-                <input type="tel" id="cust-phone" required value="+91 9876543210" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all" placeholder="For dispatch updates"/>
+                <input type="tel" id="cust-phone" required placeholder="+91 9876543210" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Email Address *</label>
-              <input type="email" id="cust-email" required value="aditya.sharma@example.com" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all" placeholder="For tax invoice & confirmation"/>
+              <input type="email" id="cust-email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
             </div>
 
             <div>
               <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Street Address / House / Flat No. *</label>
-              <input type="text" id="cust-address" required value="Flat 402, Royal Palms Heritage" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
+              <input type="text" id="cust-address" required placeholder="House / Flat No., Street, Landmark" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">City *</label>
-                <input type="text" id="cust-city" required value="Indore" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
+                <input type="text" id="cust-city" required placeholder="e.g. Indore" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
               </div>
               <div>
                 <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">State *</label>
@@ -157,7 +172,7 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">PIN Code *</label>
-                <input type="text" id="cust-pin" required value="452001" maxlength="6" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
+                <input type="text" id="cust-pin" required placeholder="e.g. 452001" maxlength="6" class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-900 focus:outline-none focus:border-orange-500 focus:bg-white transition-all"/>
               </div>
             </div>
 
@@ -282,7 +297,8 @@
           </div>
 
           <!-- Place Order Action Button -->
-          <div class="pt-4 border-t border-gray-100">
+          <div class="pt-4 border-t border-gray-100 space-y-2">
+            <div id="checkout-form-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
             <button onclick="processOrderPlacement()" id="btn-place-order" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-2xl font-bold text-sm uppercase tracking-widest transition-all shadow-xl hover:shadow-orange-500/30 flex items-center justify-center gap-2">
               <span class="material-symbols-outlined text-lg">verified_user</span>
               <span id="btn-place-order-text">Pay & Confirm Order (₹0)</span>
@@ -316,11 +332,8 @@
             </div>
             <div id="coupon-message" class="mt-1.5 text-[11px] font-medium hidden"></div>
 
-            <!-- Available coupons helper -->
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              <button onclick="quickApplyCoupon('SPRINKLD10')" class="text-[10px] bg-orange-50 text-orange-700 border border-orange-200 px-2 py-0.5 rounded-full font-bold hover:bg-orange-100">🎟️ SPRINKLD10 (10% OFF)</button>
-              <button onclick="quickApplyCoupon('FIRSTSPICE')" class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full font-bold hover:bg-emerald-100">✨ FIRSTSPICE (₹100 OFF)</button>
-            </div>
+            <!-- Available coupons helper (rendered dynamically from admin coupons) -->
+            <div id="available-coupons-list" class="flex flex-wrap gap-1.5 mt-2"></div>
           </div>
 
           <!-- Price Calculation Breakdown -->
@@ -483,15 +496,22 @@
   <!-- ========================================== -->
   <!-- 5. CHECKOUT SCRIPT LOGIC -->
   <!-- ========================================== -->
+  <script src="catalog-data.js"></script>
   <script>
     let checkoutCart = [];
-    let appliedDiscount = 0; // Discount in percentage or flat amount
-    let discountType = 'none'; // 'percent' or 'flat'
+    let appliedCouponCode = null;
     let selectedPayment = 'upi';
+
+    const PAYMENT_LABELS = {
+      upi: 'UPI Instant',
+      card: 'Card (Debit/Credit)',
+      netbanking: 'Net Banking',
+      cod: 'Cash on Delivery'
+    };
 
     function initCheckout() {
       try {
-        const saved = localStorage.getItem('sprinkld_cart') || localStorage.getItem('sprinkled_cart');
+        const saved = localStorage.getItem(SPRINKLD_KEYS.cart);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -500,64 +520,99 @@
         }
       } catch (e) {}
 
-      // If empty fallback with items so user can experience checkout immediately
+      // Show clean empty-cart state instead of pre-filling fake items
       if (checkoutCart.length === 0) {
-        checkoutCart = [
-          {
-            id: 'packet-lal-mirch',
-            name: 'Kashmiri Lal Mirch Powder (200g)',
-            terroir: 'Kashmir Valley',
-            weight: '200gm Packet',
-            price: 249.00,
-            qty: 1,
-            image: 'assets/packet_lal_mirch.jpg'
-          },
-          {
-            id: 'packet-haldi',
-            name: 'Lakadong Turmeric Powder (200g)',
-            terroir: 'Jaintia Hills · Meghalaya',
-            weight: '200gm Packet',
-            price: 229.00,
-            qty: 1,
-            image: 'assets/packet_haldi.jpg'
-          }
-        ];
+        document.getElementById('checkout-flow-container')?.classList.add('hidden');
+        document.getElementById('checkout-progress-bar')?.classList.add('hidden');
+        document.getElementById('empty-cart-state')?.classList.remove('hidden');
+        return;
       }
 
+      // Sync live prices from admin catalog for items in cart
+      const liveProducts = sprinkldGetProducts();
+      checkoutCart = checkoutCart.map(item => {
+        const live = liveProducts.find(p => p.id === item.id);
+        return live ? { ...item, name: live.name, price: Number(live.price), terroir: live.terroir || item.terroir, weight: live.weight || item.weight } : item;
+      });
+
+      // Restore saved customer shipping info if present
+      const savedCust = sprinkldReadJson(SPRINKLD_KEYS.customerInfo, null);
+      if (savedCust) {
+        if (savedCust.name) document.getElementById('cust-name').value = savedCust.name;
+        if (savedCust.phone) document.getElementById('cust-phone').value = savedCust.phone;
+        if (savedCust.email) document.getElementById('cust-email').value = savedCust.email;
+        if (savedCust.address) document.getElementById('cust-address').value = savedCust.address;
+        if (savedCust.city) document.getElementById('cust-city').value = savedCust.city;
+        if (savedCust.state) document.getElementById('cust-state').value = savedCust.state;
+        if (savedCust.pin) document.getElementById('cust-pin').value = savedCust.pin;
+      }
+
+      renderAvailableCoupons();
       renderCheckoutSummary();
+    }
+
+    function renderAvailableCoupons() {
+      const wrap = document.getElementById('available-coupons-list');
+      if (!wrap) return;
+      const activeCoupons = sprinkldGetCoupons().filter(c => c.status === 'active' && !sprinkldIsCouponExpired(c));
+      if (activeCoupons.length === 0) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = activeCoupons.map(c => {
+        const label = c.type === 'percent' ? `${c.value}% OFF` : `₹${c.value} OFF`;
+        const minTxt = Number(c.minSpend) > 0 ? ` · Min ₹${c.minSpend}` : '';
+        return `<button type="button" onclick="quickApplyCoupon('${c.code}')" class="text-[10px] bg-orange-50 text-orange-700 border border-orange-200 px-2.5 py-0.5 rounded-full font-bold hover:bg-orange-100 transition-colors">🎟️ ${c.code} (${label}${minTxt})</button>`;
+      }).join('');
+    }
+
+    function calculateTotals() {
+      const subtotal = checkoutCart.reduce((sum, item) => sum + (Number(item.price) * Number(item.qty)), 0);
+      let discountAmount = 0;
+      let discountLabel = '';
+      let couponObj = null;
+
+      if (appliedCouponCode) {
+        const res = sprinkldValidateCoupon(appliedCouponCode, subtotal);
+        if (res.valid) {
+          discountAmount = res.discount;
+          discountLabel = res.label;
+          couponObj = res.coupon;
+        } else {
+          appliedCouponCode = null;
+          const msgEl = document.getElementById('coupon-message');
+          if (msgEl) {
+            msgEl.className = 'mt-1.5 text-[11px] font-bold text-red-600 flex items-center gap-1';
+            msgEl.textContent = res.message;
+            msgEl.classList.remove('hidden');
+          }
+        }
+      }
+
+      const isFreeShipping = subtotal >= 999.00;
+      const shippingCost = isFreeShipping ? 0 : 99.00;
+      const grandTotal = Math.max(0, subtotal - discountAmount + shippingCost);
+      return { subtotal, discountAmount, discountLabel, couponObj, isFreeShipping, shippingCost, grandTotal };
     }
 
     function renderCheckoutSummary() {
       const listContainer = document.getElementById('checkout-items-list');
       const totalCount = checkoutCart.reduce((sum, item) => sum + item.qty, 0);
-      const subtotal = checkoutCart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const { subtotal, discountAmount, discountLabel, isFreeShipping, shippingCost, grandTotal } = calculateTotals();
 
-      document.getElementById('summary-total-items-badge').textContent = `${totalCount} Items`;
+      document.getElementById('summary-total-items-badge').textContent = `${totalCount} Item${totalCount === 1 ? '' : 's'}`;
       document.getElementById('summary-subtotal').textContent = `₹${subtotal.toFixed(2)}`;
 
-      // Calculate discount
-      let discountAmount = 0;
-      if (discountType === 'percent') {
-        discountAmount = (subtotal * appliedDiscount) / 100;
-      } else if (discountType === 'flat') {
-        discountAmount = Math.min(subtotal, appliedDiscount);
-      }
-
       const discountRow = document.getElementById('row-discount');
-      if (discountAmount > 0) {
+      if (discountAmount > 0 && appliedCouponCode) {
         discountRow.classList.remove('hidden');
         document.getElementById('summary-discount').textContent = `-₹${discountAmount.toFixed(2)}`;
-        document.getElementById('discount-label').textContent = discountType === 'percent' ? `${appliedDiscount}%` : `₹${appliedDiscount}`;
+        document.getElementById('discount-label').textContent = `${appliedCouponCode} · ${discountLabel}`;
       } else {
         discountRow.classList.add('hidden');
       }
 
-      // Shipping threshold (FREE >= ₹999, else ₹99)
-      const isFreeShipping = subtotal >= 999.00 || discountType === 'freeship';
-      const shippingCost = isFreeShipping ? 0 : 99.00;
       document.getElementById('summary-shipping').textContent = isFreeShipping ? 'FREE' : `₹${shippingCost.toFixed(2)}`;
-
-      const grandTotal = Math.max(0, subtotal - discountAmount + shippingCost);
       document.getElementById('summary-grand-total').textContent = `₹${grandTotal.toFixed(2)}`;
       document.getElementById('btn-place-order-text').textContent = `Pay & Confirm Order (₹${grandTotal.toFixed(0)})`;
 
@@ -611,27 +666,19 @@
     function applyCoupon() {
       const code = document.getElementById('coupon-input').value.trim().toUpperCase();
       const msgEl = document.getElementById('coupon-message');
+      const subtotal = checkoutCart.reduce((sum, item) => sum + (Number(item.price) * Number(item.qty)), 0);
+      const res = sprinkldValidateCoupon(code, subtotal);
 
-      if (code === 'SPRINKLD10') {
-        appliedDiscount = 10;
-        discountType = 'percent';
+      if (res.valid) {
+        appliedCouponCode = res.coupon.code;
         msgEl.className = 'mt-1.5 text-[11px] font-bold text-emerald-700 flex items-center gap-1';
-        msgEl.innerHTML = '🎉 10% Terroir Promo applied successfully!';
-        msgEl.classList.remove('hidden');
-      } else if (code === 'FIRSTSPICE') {
-        appliedDiscount = 100;
-        discountType = 'flat';
-        msgEl.className = 'mt-1.5 text-[11px] font-bold text-emerald-700 flex items-center gap-1';
-        msgEl.innerHTML = '✨ ₹100 Welcome Discount applied!';
-        msgEl.classList.remove('hidden');
+        msgEl.textContent = '🎉 ' + res.message;
       } else {
-        appliedDiscount = 0;
-        discountType = 'none';
+        appliedCouponCode = null;
         msgEl.className = 'mt-1.5 text-[11px] font-bold text-red-600 flex items-center gap-1';
-        msgEl.innerHTML = '❌ Invalid or expired coupon code.';
-        msgEl.classList.remove('hidden');
+        msgEl.textContent = '❌ ' + res.message;
       }
-
+      msgEl.classList.remove('hidden');
       renderCheckoutSummary();
     }
 
@@ -641,12 +688,38 @@
     }
 
     function processOrderPlacement() {
-      const name = document.getElementById('cust-name').value.trim() || 'Valued Patron';
+      const errEl = document.getElementById('checkout-form-error');
+      const showError = (msg) => {
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+          errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      };
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const email = document.getElementById('cust-email').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const city = document.getElementById('cust-city').value.trim();
+      const state = document.getElementById('cust-state').value;
+      const pin = document.getElementById('cust-pin').value.trim();
+      const saveInfo = document.getElementById('save-info')?.checked;
+
+      if (!name || !phone || !email || !address || !city || !pin) {
+        showError('Please fill in all required shipping & contact details before placing your order.');
+        return;
+      }
+      if (!email.includes('@')) {
+        showError('Please enter a valid email address for your tax invoice.');
+        return;
+      }
+      if (errEl) errEl.classList.add('hidden');
+
       const orderId = 'SPK-' + Math.floor(10000 + Math.random() * 90000);
-      const subtotal = checkoutCart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      let discountAmount = discountType === 'percent' ? (subtotal * appliedDiscount) / 100 : (discountType === 'flat' ? appliedDiscount : 0);
-      const isFreeShipping = subtotal >= 999.00;
-      const grandTotal = Math.max(0, subtotal - discountAmount + (isFreeShipping ? 0 : 99.00));
+      const trackingNumber = 'BLU' + Math.floor(10000000 + Math.random() * 90000000);
+      const { subtotal, discountAmount, shippingCost, grandTotal } = calculateTotals();
+      const paymentLabel = PAYMENT_LABELS[selectedPayment] || selectedPayment.toUpperCase();
 
       // Trigger Confetti Celebration
       try {
@@ -663,6 +736,11 @@
       document.getElementById('success-order-id').textContent = `#${orderId}`;
       document.getElementById('success-total-paid').textContent = `₹${grandTotal.toFixed(2)}`;
       document.getElementById('success-timestamp').textContent = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+      const trackerBadge = document.querySelector('#order-success-screen span.bg-orange-100.rounded-full:last-of-type');
+      if (trackerBadge && trackerBadge.textContent.includes('BlueDart')) {
+        trackerBadge.textContent = `BlueDart Express: #${trackingNumber}`;
+      }
 
       const successItems = document.getElementById('success-items-list');
       if (successItems) {
@@ -683,18 +761,60 @@
       const step3 = document.getElementById('step-node-3');
       step3.className = 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shadow-md';
 
-      // Clear active cart & save order history
+      // Persist complete order, decrement inventory, increment coupon usage, save customer info
       try {
-        localStorage.removeItem('sprinkld_cart');
-        const history = JSON.parse(localStorage.getItem('sprinkld_order_history') || '[]');
+        if (saveInfo) {
+          localStorage.setItem(SPRINKLD_KEYS.customerInfo, JSON.stringify({ name, phone, email, address, city, state, pin }));
+        } else {
+          localStorage.removeItem(SPRINKLD_KEYS.customerInfo);
+        }
+
+        const history = sprinkldReadJson(SPRINKLD_KEYS.orders, []);
         history.unshift({
-          orderId: orderId,
+          orderId,
+          customerName: name,
+          phone,
+          email,
+          address: `${address}, PIN ${pin}`,
+          city: `${city}, ${state}`,
           date: new Date().toISOString(),
+          status: 'Received',
+          trackingNumber,
+          courier: 'BlueDart Express',
+          paymentMethod: paymentLabel,
+          payment: selectedPayment,
+          subtotal,
+          discountAmount,
+          appliedCoupon: appliedCouponCode || null,
+          shippingCost,
           items: checkoutCart,
-          total: grandTotal,
-          payment: selectedPayment
+          total: Number(grandTotal.toFixed(2))
         });
-        localStorage.setItem('sprinkld_order_history', JSON.stringify(history));
+        localStorage.setItem(SPRINKLD_KEYS.orders, JSON.stringify(history));
+
+        // Update live product stock & salesCount
+        const products = sprinkldGetProducts();
+        checkoutCart.forEach(cartItem => {
+          const prod = products.find(p => p.id === cartItem.id);
+          if (prod) {
+            prod.stock = Math.max(0, Number(prod.stock || 0) - Number(cartItem.qty || 1));
+            prod.salesCount = Number(prod.salesCount || 0) + Number(cartItem.qty || 1);
+            if (prod.stock === 0) prod.status = 'out_of_stock';
+          }
+        });
+        sprinkldSaveProducts(products);
+
+        // Update coupon usage counter
+        if (appliedCouponCode) {
+          const coupons = sprinkldGetCoupons();
+          const used = coupons.find(c => c.code === appliedCouponCode);
+          if (used) {
+            used.usageCount = Number(used.usageCount || 0) + 1;
+            sprinkldSaveCoupons(coupons);
+          }
+        }
+
+        localStorage.removeItem(SPRINKLD_KEYS.cart);
       } catch (e) {}
 
       // Scroll to top
@@ -702,6 +822,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', initCheckout);
+    window.addEventListener('storage', (e) => {
+      if (e.key === SPRINKLD_KEYS.coupons) {
+        renderAvailableCoupons();
+        renderCheckoutSummary();
+      }
+    });
   </script>
 </body>
 </html>

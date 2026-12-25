@@ -268,22 +268,20 @@ function initAdminEngine() {
     adminState.isLoggedIn = true;
   }
 
-  // Load / Seed Products
-  const savedProducts = localStorage.getItem('sprinkld_admin_products');
-  if (savedProducts) {
-    try { adminState.products = JSON.parse(savedProducts); } catch(e) { adminState.products = DEFAULT_PRODUCTS; }
+  // Load / Seed Products (synced with shared catalog-data.js)
+  adminState.products = typeof sprinkldGetProducts === 'function' ? sprinkldGetProducts() : [...DEFAULT_PRODUCTS];
+  if (typeof sprinkldSaveProducts === 'function') {
+    sprinkldSaveProducts(adminState.products);
   } else {
-    adminState.products = DEFAULT_PRODUCTS;
-    localStorage.setItem('sprinkld_admin_products', JSON.stringify(DEFAULT_PRODUCTS));
+    localStorage.setItem('sprinkld_admin_products', JSON.stringify(adminState.products));
   }
 
-  // Load / Seed Coupons
-  const savedCoupons = localStorage.getItem('sprinkld_admin_coupons');
-  if (savedCoupons) {
-    try { adminState.coupons = JSON.parse(savedCoupons); } catch(e) { adminState.coupons = DEFAULT_COUPONS; }
+  // Load / Seed Coupons (synced with shared catalog-data.js)
+  adminState.coupons = typeof sprinkldGetCoupons === 'function' ? sprinkldGetCoupons() : [...DEFAULT_COUPONS];
+  if (typeof sprinkldSaveCoupons === 'function') {
+    sprinkldSaveCoupons(adminState.coupons);
   } else {
-    adminState.coupons = DEFAULT_COUPONS;
-    localStorage.setItem('sprinkld_admin_coupons', JSON.stringify(DEFAULT_COUPONS));
+    localStorage.setItem('sprinkld_admin_coupons', JSON.stringify(adminState.coupons));
   }
 
   // Load / Seed Orders (Merge with live orders from checkout.html)
@@ -301,36 +299,42 @@ function initAdminEngine() {
 }
 
 function syncOrdersData() {
-  let allOrders = [...SEED_ORDERS];
+  const byId = new Map();
+  // Start with realistic seed orders
+  SEED_ORDERS.forEach(o => byId.set(o.orderId, { ...o }));
+
+  // Merge user checkout orders & saved status edits (preserving real customer details)
   const userOrderHistory = localStorage.getItem('sprinkld_order_history');
   if (userOrderHistory) {
     try {
       const parsed = JSON.parse(userOrderHistory);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        // Normalize and merge user checkout orders
+      if (Array.isArray(parsed)) {
         parsed.forEach(o => {
-          if (!allOrders.some(existing => existing.orderId === o.orderId)) {
-            allOrders.unshift({
-              orderId: o.orderId,
-              customerName: 'Valued Patron (Direct)',
-              phone: '+91 9876543210',
-              email: 'patron@sprinkld.com',
-              city: 'Direct Order',
-              address: 'Online Order via Checkout',
-              date: o.date || new Date().toISOString(),
-              status: 'Received',
-              trackingNumber: 'BLU' + Math.floor(10000000 + Math.random() * 90000000),
-              courier: 'BlueDart Express',
-              paymentMethod: (o.payment || 'UPI').toUpperCase(),
-              total: o.total || 498,
-              items: o.items || []
-            });
-          }
+          if (!o || !o.orderId) return;
+          const normalized = {
+            orderId: o.orderId,
+            customerName: o.customerName || 'Valued Patron (Direct)',
+            phone: o.phone || 'Not provided',
+            email: o.email || 'Not provided',
+            city: o.city || 'Direct Order',
+            address: o.address || 'Online Order via Checkout',
+            date: o.date || new Date().toISOString(),
+            status: o.status || 'Received',
+            trackingNumber: o.trackingNumber || ('BLU' + Math.floor(10000000 + Math.random() * 90000000)),
+            courier: o.courier || 'BlueDart Express',
+            paymentMethod: o.paymentMethod || (o.payment || 'UPI').toUpperCase(),
+            appliedCoupon: o.appliedCoupon || null,
+            discountAmount: Number(o.discountAmount || 0),
+            total: Number(o.total || 0),
+            items: Array.isArray(o.items) ? o.items : []
+          };
+          byId.set(o.orderId, normalized);
         });
       }
-    } catch(e) {}
+    } catch (e) {}
   }
-  adminState.orders = allOrders;
+
+  adminState.orders = Array.from(byId.values()).sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
 // ==========================================
@@ -416,9 +420,12 @@ function switchAdminTab(tabName) {
 }
 
 function renderAllAdminViews() {
+  if (typeof sprinkldGetProducts === 'function') adminState.products = sprinkldGetProducts();
+  if (typeof sprinkldGetCoupons === 'function') adminState.coupons = sprinkldGetCoupons();
+  syncOrdersData();
   renderDashboardKPIs();
   renderDashboardCharts();
-  renderOrdersTable();
+  renderOrdersTable(adminState.orderFilter || 'all');
   renderProductsTable();
   renderCouponsTable();
   renderInquiriesList();
@@ -557,13 +564,28 @@ function renderDashboardCharts() {
 // ==========================================
 // 6. MODULE 2: LIVE ORDERS & FULFILLMENT
 // ==========================================
-function renderOrdersTable(filterStatus = 'all') {
+function renderOrdersTable(filterStatus = 'all', btnEl = null) {
   const container = document.getElementById('orders-table-rows');
   if (!container) return;
 
+  adminState.orderFilter = filterStatus;
+
+  if (btnEl) {
+    document.querySelectorAll('.order-filter-btn').forEach(b => {
+      b.classList.remove('bg-orange-500/10', 'text-orange-400', 'border', 'border-orange-500/30');
+      b.classList.add('bg-white/5', 'text-gray-400');
+    });
+    btnEl.classList.remove('bg-white/5', 'text-gray-400');
+    btnEl.classList.add('bg-orange-500/10', 'text-orange-400', 'border', 'border-orange-500/30');
+  }
+
   let filtered = adminState.orders;
   if (filterStatus !== 'all') {
-    filtered = filtered.filter(o => o.status.toLowerCase().replace(/\s+/g, '') === filterStatus.toLowerCase().replace(/\s+/g, ''));
+    const target = filterStatus.toLowerCase().replace(/\s+/g, '');
+    filtered = filtered.filter(o => {
+      const normalized = String(o.status || '').toLowerCase().replace(/\s+/g, '');
+      return normalized === target || normalized.includes(target);
+    });
   }
 
   if (filtered.length === 0) {
@@ -632,15 +654,35 @@ function openOrderDetailsModal(orderId) {
   document.getElementById('modal-cust-phone').textContent = order.phone;
   document.getElementById('modal-cust-email').textContent = order.email;
   document.getElementById('modal-cust-address').textContent = `${order.address}, ${order.city}`;
-  document.getElementById('modal-order-total').textContent = `₹${order.total}`;
+  const totalEl = document.getElementById('modal-order-total');
+  if (totalEl) totalEl.textContent = `₹${Number(order.total || 0).toLocaleString('en-IN')}`;
+  const couponRow = document.getElementById('modal-coupon-row');
+  const couponEl = document.getElementById('modal-order-coupon');
+  if (couponRow && couponEl) {
+    if (order.appliedCoupon) {
+      couponEl.textContent = `${order.appliedCoupon} (-₹${Number(order.discountAmount || 0).toFixed(0)})`;
+      couponRow.classList.remove('hidden');
+    } else {
+      couponRow.classList.add('hidden');
+    }
+  }
   document.getElementById('modal-order-payment').textContent = order.paymentMethod;
   document.getElementById('modal-tracking-num').value = order.trackingNumber || '';
   document.getElementById('modal-status-select').value = order.status;
 
   // WhatsApp Alert Link
   const waMsg = encodeURIComponent(`Namaste ${order.customerName}! Your Sprinkld pure artisanal spices order #${order.orderId} status is now: *${order.status}*. BlueDart Tracking: ${order.trackingNumber || 'BLU948271'}. Track with us at sprinkld.com.`);
-  const cleanPhone = order.phone.replace(/[^0-9]/g, '');
-  document.getElementById('modal-wa-btn').href = `https://wa.me/${cleanPhone}?text=${waMsg}`;
+  const cleanPhone = String(order.phone || '').replace(/[^0-9]/g, '');
+  const waBtn = document.getElementById('modal-wa-btn');
+  if (waBtn) {
+    if (cleanPhone.length >= 10) {
+      waBtn.href = `https://wa.me/${cleanPhone}?text=${waMsg}`;
+      waBtn.classList.remove('opacity-50', 'pointer-events-none');
+    } else {
+      waBtn.href = '#';
+      waBtn.classList.add('opacity-50', 'pointer-events-none');
+    }
+  }
 
   // Render items
   const itemsContainer = document.getElementById('modal-items-list');
@@ -672,7 +714,7 @@ function saveOrderModalChanges() {
     
     // Save to localStorage
     localStorage.setItem('sprinkld_order_history', JSON.stringify(adminState.orders));
-    renderOrdersTable();
+    renderOrdersTable(adminState.orderFilter || 'all');
     renderDashboardKPIs();
     updateBadgeCounts();
     closeOrderModal();
@@ -956,3 +998,9 @@ function closeMobileAdminNav() {
 }
 
 document.addEventListener('DOMContentLoaded', initAdminEngine);
+window.addEventListener('storage', (e) => {
+  if (!adminState.isLoggedIn) return;
+  if (['sprinkld_order_history', 'sprinkld_admin_products', 'sprinkld_admin_coupons'].includes(e.key)) {
+    renderAllAdminViews();
+  }
+});

@@ -324,12 +324,12 @@
             <p class="text-xs text-gray-400">Manage real-time customer orders, update tracking numbers, and send WhatsApp notifications.</p>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button onclick="renderOrdersTable('all')" class="px-3 py-1.5 rounded-xl bg-orange-500/10 text-orange-400 text-xs font-bold border border-orange-500/30">All</button>
-            <button onclick="renderOrdersTable('received')" class="px-3 py-1.5 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-bold">Received</button>
-            <button onclick="renderOrdersTable('packed')" class="px-3 py-1.5 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-bold">Packed</button>
-            <button onclick="renderOrdersTable('dispatched')" class="px-3 py-1.5 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-bold">Dispatched</button>
-            <button onclick="renderOrdersTable('delivered')" class="px-3 py-1.5 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-bold">Delivered</button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="renderOrdersTable('all', this)" class="order-filter-btn px-3 py-1.5 rounded-xl bg-orange-500/10 text-orange-400 text-xs font-bold border border-orange-500/30">All</button>
+            <button onclick="renderOrdersTable('received', this)" class="order-filter-btn px-3 py-1.5 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-bold">Received</button>
+            <button onclick="renderOrdersTable('packed', this)" class="order-filter-btn px-3 py-1.5 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-bold">Packed</button>
+            <button onclick="renderOrdersTable('dispatched', this)" class="order-filter-btn px-3 py-1.5 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-bold">Dispatched</button>
+            <button onclick="renderOrdersTable('delivered', this)" class="order-filter-btn px-3 py-1.5 rounded-xl bg-white/5 text-gray-400 hover:text-white text-xs font-bold">Delivered</button>
           </div>
         </div>
 
@@ -480,6 +480,14 @@
           <span class="text-gray-400 font-semibold">Payment:</span>
           <span id="modal-order-payment" class="font-bold text-emerald-400">UPI Instant</span>
         </div>
+        <div id="modal-coupon-row" class="hidden flex justify-between">
+          <span class="text-gray-400 font-semibold">Coupon Applied:</span>
+          <span id="modal-order-coupon" class="font-mono font-bold text-orange-400"></span>
+        </div>
+        <div class="flex justify-between pt-2 border-t border-white/5">
+          <span class="text-gray-400 font-bold uppercase tracking-wider text-[11px]">Order Total:</span>
+          <span id="modal-order-total" class="font-display font-bold text-orange-400 text-sm">₹0</span>
+        </div>
       </div>
 
       <!-- Ordered Items -->
@@ -621,7 +629,7 @@
           </div>
           <div>
             <label class="block font-bold text-gray-400 uppercase mb-1">Expiry Date</label>
-            <input type="date" id="new-coupon-expiry" value="2026-12-31" class="w-full px-3 py-2 bg-[#0b0f17] border border-gray-700 rounded-xl text-white focus:outline-none focus:border-orange-500"/>
+            <input type="date" id="new-coupon-expiry" value="2027-12-31" class="w-full px-3 py-2 bg-[#0b0f17] border border-gray-700 rounded-xl text-white focus:outline-none focus:border-orange-500"/>
           </div>
         </div>
 
@@ -633,6 +641,7 @@
   </div>
 
   <!-- Admin Scripts -->
+  <script src="catalog-data.js"></script>
   <script src="admin-engine.js"></script>
 </body>
 </html>
